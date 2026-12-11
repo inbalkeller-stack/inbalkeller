@@ -443,8 +443,8 @@ body.menu-open { overflow: hidden; }
 .about-text { padding: 28px var(--indent); font-size: var(--fs-s); line-height: var(--lh-s); }
 .about-text p + p { margin-top: 1em; }
 .about { display: flex; flex-direction: column; gap: 24px; padding: 24px 20px 40px; }
-.about-girl { width: 90px; }
-.about .ph img { width: 100%; height: auto; }
+.about-photos { display: grid; grid-template-columns: 453fr 455fr; }
+.about-photos img { display: block; width: 100%; object-fit: cover; object-position: center top; }
 .snav__current { background: var(--c) !important; color: var(--c-on) !important; }
 
 /* Mobile: comfortable reading sizes */
@@ -585,18 +585,10 @@ body.menu-open { overflow: hidden; }
   .theme-about .pg-side__video { aspect-ratio: auto; flex: 0 1 calc(var(--u) * 420); min-height: 72px; }
   .theme-about .snav, .theme-about .about-text { flex: none; }
   .theme-about .about-text { padding: min(calc(var(--u) * 40), 3vh) 20px 16px var(--indent); }
-  .about { display: block; position: relative; padding: 0;
-    /* tall enough for the last (baby) photo to scroll all the way up and stick at the top too */
-    height: max(calc(var(--u) * 3020), calc(var(--u) * 2273 + 100vh)); }
-  .about-girl { position: absolute; left: calc(var(--u) * 32); top: calc(var(--u) * 77); width: calc(var(--u) * 121); }
-  .about .ph {
-    position: absolute;
-    top: calc(var(--u) * var(--top));
-    bottom: 0;
-    left: calc(var(--u) * var(--left));
-    width: calc(var(--u) * var(--w));
-  }
-  .about .ph img { position: sticky; top: calc(var(--u) * 10); width: 100%; }
+  /* Dec 11: photos side by side, in place, no scrolling (Figma: 453 + 17 gap + 455, 60 from top, 642 tall) */
+  .about { display: block; padding: calc(var(--u) * 60) calc(var(--u) * 41) 0 calc(var(--u) * 21); }
+  .about-photos { gap: calc(var(--u) * 17); }
+  .about-photos img { height: calc(var(--u) * 642); }
 }
 
 /* ---------- Playground layers (Figma: each image is its own layer) ----------
@@ -882,14 +874,9 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 /* the pressed look appears at once under the finger */
 .tile.is-tapped::after, .tile.is-tapped .tile__label { transition-duration: 0.08s; }
 
-/* ---------- About on phones: the same photo scroll as on the computer ----------
-   Each photo scrolls up, sticks under the top bar, and the next one slides over it.
-   Positions are px of a 390px-wide phone, scaled with the screen (--mu). */
+/* ---------- About on phones: the two photos side by side, no scrolling effect ---------- */
 @media (max-width: 899px) {
-  .about { --mu: calc(100vw / 390); display: block; position: relative; padding: 0;
-    height: max(calc(var(--mu) * 1700), calc(var(--mu) * 1248 + 100vh)); }
-  .about-girl { position: absolute; left: calc(var(--mu) * 16); top: calc(var(--mu) * 24); width: calc(var(--mu) * 88); }
-  .about .ph { position: absolute; top: calc(var(--mu) * var(--mtop)); bottom: 0;
-    left: calc(var(--mu) * var(--mleft)); width: calc(var(--mu) * 256); }
-  .about .ph img { position: sticky; top: calc(var(--mobile-bar-h) + env(safe-area-inset-top, 0px) + 12px); width: 100%; height: auto; }
+  .about { padding: 24px 16px 40px; }
+  .about-photos { gap: 10px; }
+  .about-photos img { height: auto; aspect-ratio: 454 / 642; }
 }
