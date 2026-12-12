@@ -216,6 +216,14 @@
     requestAnimationFrame(function () { items.forEach(function (el) { io.observe(el); }); });
   }
 
+  /* ---------- back to top ---------- */
+  var topBtn = nd.querySelector('.nd-top');
+  if (topBtn) {
+    var onScroll = function () { topBtn.classList.toggle('is-on', window.scrollY > innerHeight * 0.6); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  }
+
   /* ---------- Neighborhology: PREV / NEXT go through the 12 neighbourhood cards ---------- */
   var ncs = nd.querySelectorAll('.ncimg'), nn = nd.querySelector('.ncard2__n'), ci = 0;
   nd.querySelectorAll('.ncard2__btn').forEach(function (btn) {

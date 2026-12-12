@@ -247,3 +247,26 @@ a.nd-bar:hover { opacity: 0.85; }
 
 /* ---------- page change: the new block slides in, its text glides a little to the right ---------- */
 .nd-ghost { z-index: 3; pointer-events: none !important; }
+
+/* DIA: the app recordings play inside the phones, trimmed to the phone outline (no lavender background) */
+.dia-v { clip-path: inset(calc(var(--ct) * var(--k)) calc(var(--cr) * var(--k)) calc(var(--cb) * var(--k)) calc(var(--cl) * var(--k)) round calc(20 * var(--k))); }
+
+/* ---------- back to top: a small sticky arrow, "back to top" appears on hover ---------- */
+.nd-top {
+  --k: min(100vw / 1728, 100dvh / 1117);
+  position: fixed; z-index: 20;
+  right: calc(max(0px, (100vw - 1728 * var(--k)) / 2) + 40 * var(--k)); bottom: calc(36 * var(--k));
+  display: flex; align-items: center; gap: calc(10 * var(--k));
+  padding: 0; border: 0; background: none; cursor: pointer; color: #000;
+  font-family: "Rubik", sans-serif; font-weight: 300;
+  opacity: 0; pointer-events: none; transform: translateY(calc(10 * var(--k)));
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.nd-top.is-on { opacity: 1; pointer-events: auto; transform: none; }
+.nd-top__a { font-size: calc(30 * var(--k)); line-height: 1; font-weight: 400; }
+.nd-top__t {
+  font-size: calc(16 * var(--k)); white-space: nowrap;
+  opacity: 0; transform: translateX(calc(10 * var(--k)));
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nd-top:hover .nd-top__t, .nd-top:focus-visible .nd-top__t { opacity: 1; transform: none; }
