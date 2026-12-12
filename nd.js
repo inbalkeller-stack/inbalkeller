@@ -33,4 +33,35 @@
       imgs[i].classList.add('is-on');
     });
   }
+
+  // Playground: drag postcards around the pile; the one you touch comes to the top
+  var pile = document.querySelector('.nd .pg-pile');
+  if (pile) {
+    var top = pile.querySelectorAll('.pgc').length;
+    pile.addEventListener('pointerdown', function (e) {
+      var card = e.target.closest('.pgc');
+      if (!card || e.button > 0) return;
+      e.preventDefault();
+      var k = pile.getBoundingClientRect().width / 1728;           // px per design px
+      var sx = e.clientX, sy = e.clientY;
+      var x0 = parseFloat(card.style.getPropertyValue('--x')), y0 = parseFloat(card.style.getPropertyValue('--y'));
+      card.style.zIndex = ++top;
+      card.style.setProperty('--tilt', (Math.random() * 4 - 2).toFixed(1) + 'deg');
+      card.classList.add('is-dragging');
+      card.setPointerCapture(e.pointerId);
+      function move(ev) {
+        card.style.setProperty('--x', (x0 + (ev.clientX - sx) / k).toFixed(1));
+        card.style.setProperty('--y', (y0 + (ev.clientY - sy) / k).toFixed(1));
+      }
+      function up() {
+        card.classList.remove('is-dragging');
+        card.removeEventListener('pointermove', move);
+        card.removeEventListener('pointerup', up);
+        card.removeEventListener('pointercancel', up);
+      }
+      card.addEventListener('pointermove', move);
+      card.addEventListener('pointerup', up);
+      card.addEventListener('pointercancel', up);
+    });
+  }
 })();
