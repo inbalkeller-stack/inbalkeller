@@ -85,22 +85,18 @@ img.a, video.a { display: block; object-fit: cover; }
 .nd-side > * { pointer-events: auto; }
 .nd-side a { -webkit-tap-highlight-color: transparent; }
 
-/* hover on another page in the menu: a grey box slides in from the left edge */
-.nd-side a.a { z-index: 0; }
-.nd-side a.a::before {
-  content: "";
-  position: absolute; z-index: -1;
-  left: calc(-1 * var(--x) * var(--k));
-  top: 0;
-  width: calc(366 * var(--k));
-  height: calc(25 * var(--k));
+/* hover on another page in the menu: ONE grey box that enters from the left
+   and glides from row to row (nd.js moves it) */
+.nd-hov {
+  position: absolute; left: 0; top: 0;
+  width: calc(366 * var(--k)); height: calc(25 * var(--k));
   background: var(--grey);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none !important;
 }
-.nd-side a.a:hover::before, .nd-side a.a:focus-visible::before { transform: scaleX(1); }
-.nd-side a.f-r18::before { display: none; }   /* GO TO PROTOTYPE is not a menu row */
+.nd-hov.is-on { transform: scaleX(1); }
+.nd-hov.no-move { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .nd-side a.f-r18:hover { text-decoration: underline; text-underline-offset: 0.15em; }
 .nd-bar {
   /* black / yellow "Projects" bar and grey current-project bar: from the left edge to 366 */
@@ -117,25 +113,13 @@ img.a, video.a { display: block; object-fit: cover; }
 .nd-bar--grey   { background: var(--grey); color: #000; font-weight: 300; font-size: calc(16 * var(--k)); }
 a.nd-bar:hover { opacity: 0.85; }
 
-/* "smart animate": the black (or yellow) block and the grey current-project block
-   glide to their new place when you move between pages */
+/* soft fade between pages; the menu blocks are animated by nd.js */
 @media (min-width: 900px) {
-  .nd .nd-bar--black, .nd .nd-bar--yellow { view-transition-name: nd-active; }
-  .nd .nd-bar--grey { view-transition-name: nd-current; }
-  .nd .nd-side .f-logo { view-transition-name: nd-logo; }
-  ::view-transition-old(root) { animation: nd-out 0.3s ease both; }
-  ::view-transition-new(root) { animation: nd-in 0.3s ease both; }
-  ::view-transition-group(nd-active), ::view-transition-group(nd-current) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  ::view-transition-old(nd-active), ::view-transition-new(nd-active),
-  ::view-transition-old(nd-current), ::view-transition-new(nd-current) { animation-duration: 0.5s; height: 100%; }
-  ::view-transition-old(nd-current):only-child { animation: nd-shrink 0.4s ease both; transform-origin: left center; }
-  ::view-transition-new(nd-current):only-child { animation: nd-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: left center; }
-  ::view-transition-group(nd-logo) { animation: none; }
+  ::view-transition-old(root) { animation: nd-out 0.25s ease both; }
+  ::view-transition-new(root) { animation: nd-in 0.25s ease both; }
 }
 @keyframes nd-out { to { opacity: 0; } }
 @keyframes nd-in { from { opacity: 0; } }
-@keyframes nd-grow { from { transform: scaleX(0); } }
-@keyframes nd-shrink { to { transform: scaleX(0); } }
 .nd-side .nd-muted { cursor: default; }
 
 /* ---------- project header (Tell me fast! / The Brief / What I Did?) ---------- */
@@ -196,3 +180,22 @@ a.nd-bar:hover { opacity: 0.85; }
   box-shadow: 0 calc(14 * var(--k)) calc(40 * var(--k)) rgba(0,0,0,0.28);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
+
+/* ---------- entering ---------- */
+.nd-side .nd-bar { transform-origin: left center; }
+.nd.js .nd-in-wait { opacity: 0; translate: 0 calc(40 * var(--k)); }
+.nd.js .nd-in { opacity: 1; translate: 0 0; transition: opacity 0.8s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.pgc.nd-in { transition: opacity 0.8s ease, translate 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, transform 0.2s ease; }
+
+/* ---------- Kabai FBX: same staggered layout as the earlier version ---------- */
+.fbx2 { display: grid; grid-template-columns: repeat(8, 1fr); }
+.fbx2__m { grid-column: span 2; margin: 0; }
+.fbx2__m:nth-child(5) { grid-column: 2 / span 2; }
+.fbx2__m:nth-child(even) { transform: translateY(9%); }
+.fbx2__m:nth-child(n+5) { margin-top: -4%; }
+.fbx2 model-viewer {
+  display: block; width: 100%; aspect-ratio: 1 / 1; height: auto;
+  background: transparent; --poster-color: transparent; --progress-bar-color: transparent;
+  cursor: grab; clip-path: inset(0 0 2px 0);
+}
+.fbx2 model-viewer:active { cursor: grabbing; }

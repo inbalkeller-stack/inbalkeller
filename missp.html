@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
-  <link rel="stylesheet" href="nd.css?v=2">
-      <script>
+  <link rel="stylesheet" href="nd.css?v=3">
+        <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
       try { if (sessionStorage.getItem('vtSkip')) { sessionStorage.removeItem('vtSkip'); if (e.viewTransition) e.viewTransition.skipTransition(); } } catch (x) {}
@@ -31,6 +31,7 @@
 <div class="nd">
   <div class="nd-page" style="--ph:2645">
     <aside class="nd-side">
+      <span class="nd-hov" aria-hidden="true"></span>
       <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
       <a class="a f-b18" style="--x:58; --y:199" href="about.html">About</a>
       <a class="a f-b18" style="--x:58; --y:230" href="playground.html">Playground</a>
@@ -43,13 +44,13 @@
     </aside>
     <div class="nd-hbar" style="left:calc(386 * var(--k)); width:calc(325 * var(--k))"></div>
     <p class="a f-l20" style="--x:386; --y:59">Tell me fast!</p>
-    <p class="a f-v16" style="--x:386; --y:91; --w:373">Tittle sequence about escapism &amp; mystery</p>
+    <p class="a f-v16 nd-scr" style="--x:386; --y:91; --w:373">Tittle sequence about escapism &amp; mystery</p>
     <div class="nd-hbar" style="left:calc(773 * var(--k)); width:calc(252 * var(--k))"></div>
     <p class="a f-l20" style="--x:773; --y:59">The Brief</p>
-    <p class="a f-v16" style="--x:773; --y:91; --w:300">Create tittle sequence for a book</p>
+    <p class="a f-v16 nd-scr" style="--x:773; --y:91; --w:300">Create tittle sequence for a book</p>
     <div class="nd-hbar" style="left:calc(1085 * var(--k)); width:calc(473 * var(--k))"></div>
     <p class="a f-l20" style="--x:1085; --y:59">What I Did?</p>
-    <p class="a f-t16" style="--x:1085; --y:98; --w:501">Miss peregrine’s Home For peculiar children, by Ransom Rigs. featuring time travel &amp; escapism chilldren make to survive.</p>
+    <p class="a f-t16 nd-scr" style="--x:1085; --y:98; --w:501">Miss peregrine’s Home For peculiar children, by Ransom Rigs. featuring time travel &amp; escapism chilldren make to survive.</p>
     <video class="a" style="--x:386; --y:210; --w:1282; --h:721" data-src="web-videos/missp.mp4" poster="images/nd/missp-video-poster.jpg" muted loop playsinline controls aria-label="Miss Peregrine title sequence"></video>
     <p class="a f-m16" style="--x:386; --y:957; --w:307">The lettering is taken of A poster from the ghetto, Yad vashem site.</p>
     <img class="a" style="--x:384; --y:1028; --w:516; --h:311" src="images/nd/missp-poster.jpg" alt="Poster from the ghetto with the original lettering" loading="lazy">
@@ -124,6 +125,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
-<script src="nd.js?v=2"></script>
+<script src="nd.js?v=3"></script>
 </body>
 </html>

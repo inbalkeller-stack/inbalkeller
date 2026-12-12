@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
-  <link rel="stylesheet" href="nd.css?v=2">
-      <script>
+  <link rel="stylesheet" href="nd.css?v=3">
+        <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
       try { if (sessionStorage.getItem('vtSkip')) { sessionStorage.removeItem('vtSkip'); if (e.viewTransition) e.viewTransition.skipTransition(); } } catch (x) {}
@@ -31,6 +31,7 @@
 <div class="nd">
   <div class="nd-page" style="--ph:7695">
     <aside class="nd-side">
+      <span class="nd-hov" aria-hidden="true"></span>
       <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
       <a class="a f-b18" style="--x:58; --y:199" href="about.html">About</a>
       <a class="a f-b18" style="--x:58; --y:230" href="playground.html">Playground</a>
@@ -44,13 +45,13 @@
     </aside>
     <div class="nd-hbar" style="left:calc(384 * var(--k)); width:calc(306 * var(--k))"></div>
     <p class="a f-l20" style="--x:384; --y:59">Tell me fast!</p>
-    <p class="a f-v16" style="--x:384; --y:91; --w:373">How to follow up your diabetes</p>
+    <p class="a f-v16 nd-scr" style="--x:384; --y:91; --w:373">How to follow up your diabetes</p>
     <div class="nd-hbar" style="left:calc(771 * var(--k)); width:calc(185 * var(--k))"></div>
     <p class="a f-l20" style="--x:771; --y:59">The Brief</p>
-    <p class="a f-v16" style="--x:771; --y:91; --w:260">Design UXUI dashboard</p>
+    <p class="a f-v16 nd-scr" style="--x:771; --y:91; --w:260">Design UXUI dashboard</p>
     <div class="nd-hbar" style="left:calc(1035 * var(--k)); width:calc(299 * var(--k))"></div>
     <p class="a f-l20" style="--x:1035; --y:59">What I Did?</p>
-    <p class="a f-t16" style="--x:1035; --y:99.7; --w:305">A Diabetes control personal dashboard</p>
+    <p class="a f-t16 nd-scr" style="--x:1035; --y:99.7; --w:305">A Diabetes control personal dashboard</p>
     <div class="a slices" style="--x:360; --y:160; --w:1368"><img src="images/nd/dia-1.jpg" alt="Dia: the app, the problem, personas, wireframes, design system and user testing with Rami" loading="lazy"><img src="images/nd/dia-2.jpg" alt="" loading="lazy"><img src="images/nd/dia-3.jpg" alt="" loading="lazy"><img src="images/nd/dia-4.jpg" alt="" loading="lazy"><img src="images/nd/dia-5.jpg" alt="" loading="lazy"><img src="images/nd/dia-6.jpg" alt="" loading="lazy"><img src="images/nd/dia-7.jpg" alt="" loading="lazy"><img src="images/nd/dia-8.jpg" alt="" loading="lazy"></div>
   </div>
 </div>
@@ -177,6 +178,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
-<script src="nd.js?v=2"></script>
+<script src="nd.js?v=3"></script>
 </body>
 </html>

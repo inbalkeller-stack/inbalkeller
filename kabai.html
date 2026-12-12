@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
-  <link rel="stylesheet" href="nd.css?v=2">
-      <script>
+  <link rel="stylesheet" href="nd.css?v=3">
+        <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
       try { if (sessionStorage.getItem('vtSkip')) { sessionStorage.removeItem('vtSkip'); if (e.viewTransition) e.viewTransition.skipTransition(); } } catch (x) {}
@@ -29,8 +29,9 @@
 <body class="theme-kabai">
 <!-- ND:START (new desktop design, Figma "portfolio-new"; phones use the layout below) -->
 <div class="nd">
-  <div class="nd-page" style="--ph:2645">
+  <div class="nd-page" style="--ph:3425">
     <aside class="nd-side">
+      <span class="nd-hov" aria-hidden="true"></span>
       <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
       <a class="a f-b18" style="--x:58; --y:199" href="about.html">About</a>
       <a class="a f-b18" style="--x:58; --y:230" href="playground.html">Playground</a>
@@ -43,19 +44,21 @@
     </aside>
     <div class="nd-hbar" style="left:calc(386 * var(--k)); width:calc(306 * var(--k))"></div>
     <p class="a f-l20" style="--x:386; --y:59">Tell me fast!</p>
-    <p class="a f-v20" style="--x:386; --y:91; --w:373">Game</p>
+    <p class="a f-v20 nd-scr" style="--x:386; --y:91; --w:373">Game</p>
     <div class="nd-hbar" style="left:calc(773 * var(--k)); width:calc(210 * var(--k))"></div>
     <p class="a f-l20" style="--x:773; --y:59">The Brief</p>
-    <p class="a f-v16" style="--x:773; --y:91; --w:260">Design &amp; Vibe code a game</p>
+    <p class="a f-v16 nd-scr" style="--x:773; --y:91; --w:260">Design &amp; Vibe code a game</p>
     <div class="nd-hbar" style="left:calc(1037 * var(--k)); width:calc(473 * var(--k))"></div>
     <p class="a f-l20" style="--x:1037; --y:59">What I Did?</p>
-    <p class="a f-t16" style="--x:1037; --y:101; --w:501">Created “Kabai hamangalim”. You are a boy working in “Rashut Hateva Vehaganim”. You need to extinguish barbecues &amp; Fire. </p>
+    <p class="a f-t16 nd-scr" style="--x:1037; --y:101; --w:501">Created “Kabai hamangalim”. You are a boy working in “Rashut Hateva Vehaganim”. You need to extinguish barbecues &amp; Fire. </p>
     <video class="a" style="--x:386; --y:167; --w:1281; --h:772" data-src="web-videos/kabai-v2.mp4" poster="images/nd/kabai-video-poster.jpg" muted loop playsinline controls aria-label="Kabai Hamangalim gameplay"></video>
     <img class="a" style="--x:387; --y:961; --w:1279; --h:694" src="images/nd/kabai-collage.jpg" alt="Game characters and objects" loading="lazy">
-    <img class="a" style="--x:386; --y:1668; --w:1281; --h:419" src="images/nd/kabai-typo.jpg" alt="Typography: Atlas font" loading="lazy">
-    <p class="a f-t16" style="--x:386; --y:2319">INSPIRATIONS</p>
-    <img class="a" style="--x:666; --y:2188; --w:544; --h:408" src="images/nd/kabai-forest.jpg" alt="Hadera forest" loading="lazy">
-    <img class="a" style="--x:1250; --y:2129; --w:418; --h:379" src="images/nd/kabai-ugly.jpg" alt="Litter left after a barbecue" loading="lazy">
+    <p class="a f-t16" style="--x:386; --y:1680">FBX</p>
+    <div class="a fbx2" style="--x:386; --y:1712; --w:1282"><figure class="fbx2__m"><model-viewer src="models/main-character.glb" alt="3D model: the main character in T-pose" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="14deg" exposure="0.95" tone-mapping="neutral" camera-orbit="0deg 80deg 105%" interaction-prompt="none" loading="lazy"><div slot="progress-bar"></div></model-viewer></figure><figure class="fbx2__m"><model-viewer src="models/gothic-girl.glb" alt="3D model: gothic girl" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="14deg" exposure="0.95" tone-mapping="neutral" camera-orbit="0deg 80deg 105%" interaction-prompt="none" loading="lazy"><div slot="progress-bar"></div></model-viewer></figure><figure class="fbx2__m"><model-viewer src="models/man-with-beef.glb" alt="3D model: man with beef" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="14deg" exposure="0.95" tone-mapping="neutral" camera-orbit="0deg 80deg 105%" interaction-prompt="none" loading="lazy"><div slot="progress-bar"></div></model-viewer></figure><figure class="fbx2__m"><model-viewer src="models/wave-man.glb" alt="3D model: waving man" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="14deg" exposure="0.95" tone-mapping="neutral" camera-orbit="0deg 80deg 105%" interaction-prompt="none" loading="lazy"><div slot="progress-bar"></div></model-viewer></figure><figure class="fbx2__m"><model-viewer src="models/woman.glb" alt="3D model: woman" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="14deg" exposure="0.95" tone-mapping="neutral" camera-orbit="0deg 80deg 105%" interaction-prompt="none" loading="lazy"><div slot="progress-bar"></div></model-viewer></figure><figure class="fbx2__m"><model-viewer src="models/keter-chair.glb" alt="3D model: Keter plastic chair" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="14deg" exposure="0.95" tone-mapping="neutral" camera-orbit="30deg 72deg 115%" interaction-prompt="none" loading="lazy"><div slot="progress-bar"></div></model-viewer></figure><figure class="fbx2__m"><model-viewer src="models/fire-extinguisher.glb" alt="3D model: fire extinguisher" camera-controls disable-zoom disable-pan auto-rotate rotation-per-second="14deg" exposure="0.95" tone-mapping="neutral" camera-orbit="30deg 75deg 110%" interaction-prompt="none" loading="lazy"><div slot="progress-bar"></div></model-viewer></figure></div>
+    <img class="a" style="--x:386; --y:2448; --w:1281; --h:419" src="images/nd/kabai-typo.jpg" alt="Typography: Atlas font" loading="lazy">
+    <p class="a f-t16" style="--x:386; --y:3099">INSPIRATIONS</p>
+    <img class="a" style="--x:666; --y:2968; --w:544; --h:408" src="images/nd/kabai-forest.jpg" alt="Hadera forest" loading="lazy">
+    <img class="a" style="--x:1250; --y:2909; --w:418; --h:379" src="images/nd/kabai-ugly.jpg" alt="Litter left after a barbecue" loading="lazy">
   </div>
 </div>
 <!-- ND:END -->
@@ -123,6 +126,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
-<script src="nd.js?v=2"></script>
+<script src="nd.js?v=3"></script>
 </body>
 </html>

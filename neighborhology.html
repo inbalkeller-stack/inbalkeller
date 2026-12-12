@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
-  <link rel="stylesheet" href="nd.css?v=2">
-      <script>
+  <link rel="stylesheet" href="nd.css?v=3">
+        <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
       try { if (sessionStorage.getItem('vtSkip')) { sessionStorage.removeItem('vtSkip'); if (e.viewTransition) e.viewTransition.skipTransition(); } } catch (x) {}
@@ -31,6 +31,7 @@
 <div class="nd">
   <div class="nd-page" style="--ph:3718">
     <aside class="nd-side">
+      <span class="nd-hov" aria-hidden="true"></span>
       <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
       <a class="a f-b18" style="--x:58; --y:199" href="about.html">About</a>
       <a class="a f-b18" style="--x:58; --y:230" href="playground.html">Playground</a>
@@ -44,13 +45,13 @@
     </aside>
     <div class="nd-hbar" style="left:calc(386 * var(--k)); width:calc(306 * var(--k))"></div>
     <p class="a f-l20" style="--x:386; --y:59">Tell me fast!</p>
-    <p class="a f-v16" style="--x:386; --y:91; --w:373">TLV Municipality Infographic <span style="letter-spacing:-0.04em">Illustrations</span></p>
+    <p class="a f-v16 nd-scr" style="--x:386; --y:91; --w:373">TLV Municipality Infographic <span style="letter-spacing:-0.04em">Illustrations</span></p>
     <div class="nd-hbar" style="left:calc(773 * var(--k)); width:calc(185 * var(--k))"></div>
     <p class="a f-l20" style="--x:773; --y:59">The Brief</p>
-    <p class="a f-v16" style="--x:773; --y:91; --w:260">Illustrate a book</p>
-    <div class="nd-hbar" style="left:calc(1037 * var(--k)); width:calc(185 * var(--k))"></div>
+    <p class="a f-v16 nd-scr" style="--x:773; --y:91; --w:260">Illustrate a book</p>
+    <div class="nd-hbar" style="left:calc(1037 * var(--k)); width:calc(543 * var(--k))"></div>
     <p class="a f-l20" style="--x:1037; --y:59">What I Did?</p>
-    <p class="a f-t16" style="--x:1037; --y:99.7; --w:305">A2 Size book+web page<br>of&nbsp; data illustrations</p>
+    <p class="a f-t16 nd-scr" style="--x:1037; --y:100; --w:616">A2 Size book+web page of&nbsp; data illustrations. All data is taken from TLV municipality demographic report. </p>
     <div class="a slices" style="--x:160; --y:170; --w:1568"><img src="images/nd/nb-1.jpg" alt="Neighborhology: the A2 book, its data card and illustrated maps of Tel Aviv neighborhoods" loading="lazy"><img src="images/nd/nb-2.jpg" alt="" loading="lazy"><img src="images/nd/nb-3.jpg" alt="" loading="lazy"><img src="images/nd/nb-4.jpg" alt="" loading="lazy"></div>
     <div class="a ncard2" style="--x:276; --y:1177; --w:303.79; --h:912.74" aria-live="polite"><img class="is-on" src="images/nd/ncard-0.webp" alt="Neighborhood data card 1" loading="lazy"><img class="" src="images/nd/ncard-1.webp" alt="Neighborhood data card 2" loading="lazy"><img class="" src="images/nd/ncard-2.webp" alt="Neighborhood data card 3" loading="lazy"><img class="" src="images/nd/ncard-3.webp" alt="Neighborhood data card 4" loading="lazy"><img class="" src="images/nd/ncard-4.webp" alt="Neighborhood data card 5" loading="lazy"><img class="" src="images/nd/ncard-5.webp" alt="Neighborhood data card 6" loading="lazy"></div>
     <button class="a ncard2__next" style="--x:358.48; --y:2106.23" type="button">NEXT →</button>
@@ -141,6 +142,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
-<script src="nd.js?v=2"></script>
+<script src="nd.js?v=3"></script>
 </body>
 </html>

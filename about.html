@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
-  <link rel="stylesheet" href="nd.css?v=2">
-      <script>
+  <link rel="stylesheet" href="nd.css?v=3">
+        <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
       try { if (sessionStorage.getItem('vtSkip')) { sessionStorage.removeItem('vtSkip'); if (e.viewTransition) e.viewTransition.skipTransition(); } } catch (x) {}
@@ -31,6 +31,7 @@
 <div class="nd">
   <div class="nd-page" style="--ph:1117">
     <aside class="nd-side">
+      <span class="nd-hov" aria-hidden="true"></span>
       <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
       <span class="nd-bar nd-bar--black f-l18" style="top:calc(200 * var(--k)); --tx:79" aria-current="page">About</span>
       <a class="a f-b18" style="--x:59; --y:235" href="playground.html">Playground</a>
@@ -88,6 +89,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
-<script src="nd.js?v=2"></script>
+<script src="nd.js?v=3"></script>
 </body>
 </html>
