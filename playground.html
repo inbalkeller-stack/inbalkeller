@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
-  <link rel="stylesheet" href="nd.css?v=3">
-        <script>
+  <link rel="stylesheet" href="nd.css?v=4">
+          <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
       try { if (sessionStorage.getItem('vtSkip')) { sessionStorage.removeItem('vtSkip'); if (e.viewTransition) e.viewTransition.skipTransition(); } } catch (x) {}
@@ -29,13 +29,13 @@
 <body class="theme-playground">
 <!-- ND:START (new desktop design, Figma "portfolio-new"; phones use the layout below) -->
 <div class="nd">
-  <div class="nd-page" style="--ph:1117">
+  <div class="nd-page fit" style="--ph:1117">
     <aside class="nd-side">
       <span class="nd-hov" aria-hidden="true"></span>
       <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
-      <a class="a f-b18" style="--x:60; --y:200" href="about.html">About</a>
-      <span class="nd-bar nd-bar--black f-l18" style="top:calc(231 * var(--k)); --tx:88" aria-current="page">Playground</span>
-      <a class="a f-b18" style="--x:60; --y:265" href="index.html">Projects</a>
+      <a class="a f-b18" style="--x:58; --y:199" href="about.html">About</a>
+      <span class="nd-bar nd-bar--black f-l18" style="top:calc(230 * var(--k))" aria-current="page">Playground</span>
+      <a class="a f-b18" style="--x:58; --y:271" href="index.html">Projects</a>
     </aside>
     <div class="pg-pile" aria-label="Paintings: drag a card to move it, click to bring it to the top">
     <img class="a pgc" style="--x:85; --y:724; --w:306; --h:393; z-index:1" src="images/nd/pg-01.jpg" alt="Painting by Inbal" draggable="false">
@@ -129,6 +129,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
-<script src="nd.js?v=3"></script>
+<script src="nd.js?v=4"></script>
 </body>
 </html>

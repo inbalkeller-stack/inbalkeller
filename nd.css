@@ -45,11 +45,21 @@
 .nd a { color: inherit; text-decoration: none; }
 .nd-page {
   --k: calc(100cqw / 1728);
+  --ks: min(100cqw / 1728, 100dvh / 1117);   /* the menu: same size on every page */
   position: relative;
   width: 100%;
   height: calc(var(--ph) * var(--k));
   min-height: 100vh;
   overflow: hidden;
+}
+/* one-screen pages (home, about, playground): the whole Figma frame fits the screen, no scrolling */
+.nd-page.fit {
+  --k: var(--ks);
+  height: 100dvh;
+  min-height: 0;
+}
+@media (min-width: 900px) {
+  html:has(.nd-page.fit), body:has(.nd-page.fit) { overflow: hidden !important; height: 100%; }
 }
 
 /* anything placed at Figma coordinates */
@@ -81,6 +91,7 @@ img.a, video.a { display: block; object-fit: cover; }
   width: calc(366 * var(--k));
   height: calc(600 * var(--k));
   pointer-events: none;
+  --k: var(--ks);
 }
 .nd-side > * { pointer-events: auto; }
 .nd-side a { -webkit-tap-highlight-color: transparent; }
@@ -97,7 +108,23 @@ img.a, video.a { display: block; object-fit: cover; }
 }
 .nd-hov.is-on { transform: scaleX(1); }
 .nd-hov.no-move { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-.nd-side a.f-r18:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.nd-side a.a:not(.f-r18):not(.f-logo) {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nd-side a.a:not(.f-r18):not(.f-logo):hover,
+.nd-side a.a:not(.f-r18):not(.f-logo):focus-visible {
+  font-weight: 300;
+  transform: translateX(calc((84 - var(--x)) * var(--k)));
+}
+.nd-side .f-logo:hover { text-decoration: none; }
+/* GO TO PROTOTYPE: a line draws from left to right under it */
+.nd-proto::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(-3 * var(--k));
+  height: max(1px, calc(1.3 * var(--k))); background: currentColor;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nd-proto:hover::after, .nd-proto:focus-visible::after { transform: scaleX(1); }
 .nd-bar {
   /* black / yellow "Projects" bar and grey current-project bar: from the left edge to 366 */
   position: absolute;
@@ -105,7 +132,7 @@ img.a, video.a { display: block; object-fit: cover; }
   width: calc(366 * var(--k));
   height: calc(25 * var(--k));
   display: flex; align-items: center;
-  padding-left: calc(var(--tx, 84) * var(--k));
+  padding-left: calc(84 * var(--k));
   white-space: nowrap;
 }
 .nd .nd-bar--black  { background: #000; color: #fff; }
@@ -128,21 +155,19 @@ a.nd-bar:hover { opacity: 0.85; }
 /* ---------- home tiles ---------- */
 .tile2 { border: 1px solid #000; overflow: hidden; background: var(--bg); display: block; }  /* black stroke on every project */
 .tile2 > img, .tile2 > video { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
-.tile2__label {
-  position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -50%);
+.tlbl {
+  display: flex; align-items: center; justify-content: center;
   background: #000; color: #fff;
-  padding: calc(5 * var(--k)) calc(6 * var(--k));
   white-space: nowrap; line-height: normal;
-  opacity: 0; transition: opacity 0.25s ease;
-  pointer-events: none;
+  opacity: 0; transition: opacity 0.3s ease;
+  pointer-events: none; z-index: 2;
 }
-.tile2:hover > img, .tile2:hover > video, .tile2.is-on > img, .tile2.is-on > video { opacity: 0.67; }
-.tile2:hover .tile2__label, .tile2.is-on .tile2__label { opacity: 1; }
+.nd-page.show-lbl .tlbl { opacity: 1; }
+.nd-page.show-lbl .tile2 > img, .nd-page.show-lbl .tile2 > video { opacity: 0.67; }
 .lbl-cute    { font-family: "Cute Font", sans-serif; font-size: calc(31.81 * var(--k)); }
-.lbl-david   { font-family: "David Libre", serif; font-size: calc(36.37 * var(--k)); padding: 0 calc(8 * var(--k)); }
+.lbl-david   { font-family: "David Libre", serif; font-size: calc(36.37 * var(--k)); }
 .lbl-ribeye  { font-family: "Ribeye Marrow", serif; font-size: calc(40 * var(--k)); }
-.lbl-pacif   { font-family: "Pacifico", cursive; font-size: calc(31.81 * var(--k)); padding-top: 0; }
+.lbl-pacif   { font-family: "Pacifico", cursive; font-size: calc(31.81 * var(--k)); padding-bottom: calc(6 * var(--k)); }
 .lbl-anon    { font-family: "Anonymous Pro", monospace; font-size: calc(43.25 * var(--k)); }
 
 /* ---------- Neighborhology data card ---------- */
@@ -173,7 +198,7 @@ a.nd-bar:hover { opacity: 0.85; }
   box-shadow: 0 0 0 rgba(0,0,0,0);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
-.pgc:hover { box-shadow: 0 calc(6 * var(--k)) calc(18 * var(--k)) rgba(0,0,0,0.18); }
+.pgc:hover { transform: scale(1.05); box-shadow: 0 calc(3 * var(--k)) calc(10 * var(--k)) rgba(0,0,0,0.16); }
 .pgc.is-dragging {
   cursor: grabbing;
   transform: scale(1.03) rotate(var(--tilt, 0deg));
