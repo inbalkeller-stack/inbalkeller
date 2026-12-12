@@ -207,11 +207,12 @@
   }
 
   /* ---------- Neighborhology: PREV / NEXT go through the 12 neighbourhood cards ---------- */
-  var ncs = nd.querySelectorAll('.nc'), nn = nd.querySelector('.ncard2__n'), ci = 0;
+  var ncs = nd.querySelectorAll('.ncimg'), nn = nd.querySelector('.ncard2__n'), ci = 0;
   nd.querySelectorAll('.ncard2__btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       ncs[ci].classList.remove('is-on');
       ci = (ci + parseInt(btn.getAttribute('data-d'), 10) + ncs.length) % ncs.length;
+      ncs[ci].loading = 'eager';
       ncs[ci].classList.add('is-on');
       if (nn) nn.textContent = (ci + 1) + '/' + ncs.length;
     });

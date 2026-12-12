@@ -52,7 +52,7 @@
   overflow: visible clip;   /* the menu bars may run out to the screen edge */
   --side: max(0px, (100vw - 1728 * var(--k)) / 2);   /* empty space left of the page */
 }
-.nd-content { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; }
+.nd-content { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }   /* no stacking context: the data card can sit above the menu */
 @media (min-width: 900px) {
   html:has(.nd-page.fit), body:has(.nd-page.fit) { overflow: hidden !important; height: 100%; }
 }
@@ -165,7 +165,10 @@ a.nd-bar:hover { opacity: 0.85; }
 .lbl-anon    { font-family: "Anonymous Pro", monospace; font-size: calc(43.25 * var(--k)); }
 
 /* ---------- Neighborhology data card: live text, sharp at every size ---------- */
-.ncard2 { background: #fff; border: max(1px, calc(1.375 * var(--k))) solid #15165078; overflow: hidden; }
+.ncard2 { background: #fff; border: max(1px, calc(1.375 * var(--k))) solid #15165078; overflow: hidden; z-index: 6; }
+.ncard2__nav { z-index: 6; }
+.ncimg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.3s ease; }
+.ncimg.is-on { opacity: 1; }
 .nc { display: none; height: 100%; padding: calc(70 * var(--k)) calc(28 * var(--k)) calc(24 * var(--k)); color: #d7262e; font-family: "Rubik", sans-serif; }
 .nc.is-on { display: flex; flex-direction: column; animation: nc-in 0.4s ease; }
 @keyframes nc-in { from { opacity: 0; } }
