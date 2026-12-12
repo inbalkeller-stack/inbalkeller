@@ -18,6 +18,7 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
+  <link rel="stylesheet" href="nd.css?v=1">
   <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
@@ -26,6 +27,36 @@
   </script>
 </head>
 <body class="theme-neighborhology">
+<!-- ND:START (new desktop design, Figma "portfolio-new"; phones use the layout below) -->
+<div class="nd">
+  <div class="nd-page" style="--ph:3718">
+    <aside class="nd-side">
+      <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
+      <a class="a f-b18" style="--x:58; --y:199" href="about.html">About</a>
+      <a class="a f-b18" style="--x:58; --y:230" href="playground.html">Playground</a>
+      <a class="nd-bar nd-bar--black f-l18" style="top:calc(272 * var(--k))" href="index.html">Projects</a>
+      <span class="nd-bar nd-bar--grey" style="top:calc(313 * var(--k)); --tx:80" aria-current="page">illustrated infographics</span>
+      <a class="a f-m16" style="--x:60; --y:348" href="kabai.html">unity game</a>
+      <a class="a f-m16" style="--x:60; --y:383" href="missp.html">motion tittles</a>
+      <a class="a f-m16" style="--x:60; --y:418" href="dia.html">UXUI</a>
+      <span class="a f-m16 nd-muted" style="--x:60; --y:453" title="coming soon">Branding</span>
+      <a class="a f-r18" style="--x:61; --y:549" href="https://www.figma.com/proto/G3kKYV2LbLeE2VB62zxJjF/%D7%A9%D7%9B%D7%95%D7%A0%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94?team_id=1566791894242293013&amp;node-id=1-5&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A5&amp;t=L9UIM557qIdlvFFr-1" target="_blank" rel="noopener">GO TO PROTOTYPE →</a>
+    </aside>
+    <div class="nd-hbar" style="left:calc(386 * var(--k)); width:calc(306 * var(--k))"></div>
+    <p class="a f-l20" style="--x:386; --y:59">Tell me fast!</p>
+    <p class="a f-v16" style="--x:386; --y:91; --w:373">TLV Municipality Infographic <span style="letter-spacing:-0.04em">Illustrations</span></p>
+    <div class="nd-hbar" style="left:calc(773 * var(--k)); width:calc(185 * var(--k))"></div>
+    <p class="a f-l20" style="--x:773; --y:59">The Brief</p>
+    <p class="a f-v16" style="--x:773; --y:91; --w:260">Illustrate a book</p>
+    <div class="nd-hbar" style="left:calc(1037 * var(--k)); width:calc(185 * var(--k))"></div>
+    <p class="a f-l20" style="--x:1037; --y:59">What I Did?</p>
+    <p class="a f-t16" style="--x:1037; --y:99.7; --w:305">A2 Size book+web page<br>of&nbsp; data illustrations</p>
+    <div class="a slices" style="--x:160; --y:170; --w:1568"><img src="images/nd/nb-1.jpg" alt="Neighborhology: the A2 book, its data card and illustrated maps of Tel Aviv neighborhoods" loading="lazy"><img src="images/nd/nb-2.jpg" alt="" loading="lazy"><img src="images/nd/nb-3.jpg" alt="" loading="lazy"><img src="images/nd/nb-4.jpg" alt="" loading="lazy"></div>
+    <div class="a ncard2" style="--x:276; --y:1177; --w:303.79; --h:912.74" aria-live="polite"><img class="is-on" src="images/nd/ncard-0.webp" alt="Neighborhood data card 1" loading="lazy"><img class="" src="images/nd/ncard-1.webp" alt="Neighborhood data card 2" loading="lazy"><img class="" src="images/nd/ncard-2.webp" alt="Neighborhood data card 3" loading="lazy"><img class="" src="images/nd/ncard-3.webp" alt="Neighborhood data card 4" loading="lazy"><img class="" src="images/nd/ncard-4.webp" alt="Neighborhood data card 5" loading="lazy"><img class="" src="images/nd/ncard-5.webp" alt="Neighborhood data card 6" loading="lazy"></div>
+    <button class="a ncard2__next" style="--x:358.48; --y:2106.23" type="button">NEXT →</button>
+  </div>
+</div>
+<!-- ND:END -->
   <!-- Mobile: bar + hamburger (replaces the side nav under 900px) -->
   <header class="mobile-bar">
     <a class="mobile-bar__name" href="index.html">Inbal Keller</a>
@@ -110,5 +141,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
+<script src="nd.js?v=1"></script>
 </body>
 </html>

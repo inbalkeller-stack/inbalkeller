@@ -1,0 +1,143 @@
+/* =========================================================
+   INBAL KELLER — NEW DESKTOP DESIGN (Figma "portfolio-new", Dec 2026)
+   Only on screens >= 900px. Phones keep the original site (style.css).
+   Every position is in Figma px of a 1728px-wide frame, scaled with the
+   window: 1 design px = var(--k).
+   ========================================================= */
+
+@font-face { font-family: "Rubik"; font-weight: 300; font-style: normal; font-display: swap; src: url("fonts/rubik-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/rubik-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/rubik-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/rubik-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Ribeye Marrow"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/ribeye-marrow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Anonymous Pro"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/anonymous-pro-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cute Font"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/cute-font-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Pacifico"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/pacifico-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "David Libre"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/david-libre-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Roboto Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/roboto-mono-latin-700-normal.woff2") format("woff2"); }
+
+/* ---------- which design shows where ---------- */
+@media (max-width: 899px) {
+  .nd { display: none !important; }
+}
+@media (min-width: 900px) {
+  body > *:not(.nd):not(script) { display: none !important; }
+  html, body { background: #fffff9 !important; color: #000; }
+  body { overflow-x: hidden; }
+  html.intro body, body.is-loading { overflow: auto !important; overflow-x: hidden !important; }
+}
+
+/* ---------- frame ---------- */
+.nd {
+  --bg: #fffff9;
+  --grey: #d9d9d9;
+  --yellow: #ffec72;
+  container-type: inline-size;
+  width: 100%;
+  background: var(--bg);
+  color: #000;
+  font-family: "Rubik", system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+.nd * { box-sizing: border-box; }
+.nd p { margin: 0; }
+.nd a { color: inherit; text-decoration: none; }
+.nd-page {
+  --k: calc(100cqw / 1728);
+  position: relative;
+  width: 100%;
+  height: calc(var(--ph) * var(--k));
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* anything placed at Figma coordinates */
+.a {
+  position: absolute;
+  left: calc(var(--x) * var(--k));
+  top: calc(var(--y) * var(--k));
+}
+.a[style*="--w"] { width: calc(var(--w) * var(--k)); }
+.a[style*="--h"] { height: calc(var(--h) * var(--k)); }
+img.a, video.a { display: block; object-fit: cover; }
+
+/* ---------- text styles (Figma sizes) ---------- */
+.f-logo   { font-weight: 700; font-size: calc(20 * var(--k)); line-height: calc(25 * var(--k)); white-space: nowrap; }
+.f-l18    { font-weight: 300; font-size: calc(18 * var(--k)); line-height: calc(25 * var(--k)); }
+.f-b18    { font-weight: 700; font-size: calc(18 * var(--k)); line-height: calc(25 * var(--k)); }
+.f-m16    { font-weight: 500; font-size: calc(16 * var(--k)); line-height: calc(25 * var(--k)); }
+.f-l20    { font-weight: 300; font-size: calc(20 * var(--k)); line-height: calc(32 * var(--k)); }
+.f-v16    { font-weight: 500; font-size: calc(16 * var(--k)); line-height: calc(32 * var(--k)); }
+.f-v20    { font-weight: 500; font-size: calc(20 * var(--k)); line-height: calc(32 * var(--k)); }
+.f-t16    { font-weight: 500; font-size: calc(16 * var(--k)); line-height: calc(20 * var(--k)); }
+.f-r18    { font-weight: 400; font-size: calc(18.146 * var(--k)); line-height: 1.2; white-space: nowrap; }
+
+/* ---------- sidebar (stays put while the page scrolls) ---------- */
+.nd-side {
+  position: fixed;
+  z-index: 5;
+  left: 0; top: 0;
+  width: calc(366 * var(--k));
+  height: calc(600 * var(--k));
+  pointer-events: none;
+}
+.nd-side > * { pointer-events: auto; }
+.nd-side a:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.nd-bar {
+  /* black / yellow "Projects" bar and grey current-project bar: from the left edge to 366 */
+  position: absolute;
+  left: 0;
+  width: calc(366 * var(--k));
+  height: calc(25 * var(--k));
+  display: flex; align-items: center;
+  padding-left: calc(var(--tx, 84) * var(--k));
+  white-space: nowrap;
+}
+.nd .nd-bar--black  { background: #000; color: #fff; }
+.nd-bar--yellow { background: var(--yellow); color: #000; }
+.nd-bar--grey   { background: var(--grey); color: #000; font-weight: 300; font-size: calc(16 * var(--k)); }
+a.nd-bar:hover { text-decoration: none !important; opacity: 0.85; }
+.nd-side .nd-muted { cursor: default; }
+
+/* ---------- project header (Tell me fast! / The Brief / What I Did?) ---------- */
+.nd-hbar { position: absolute; top: calc(61 * var(--k)); height: calc(25 * var(--k)); background: var(--grey); }
+
+/* ---------- home tiles ---------- */
+.tile2 { border: 1px solid #000; overflow: hidden; background: var(--bg); display: block; }
+.tile2 > img, .tile2 > video { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
+.tile2__label {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: #000; color: #fff;
+  padding: calc(5 * var(--k)) calc(6 * var(--k));
+  white-space: nowrap; line-height: normal;
+  opacity: 0; transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.tile2:hover > img, .tile2:hover > video, .tile2.is-on > img, .tile2.is-on > video { opacity: 0.67; }
+.tile2:hover .tile2__label, .tile2.is-on .tile2__label { opacity: 1; }
+.lbl-cute    { font-family: "Cute Font", sans-serif; font-size: calc(31.81 * var(--k)); }
+.lbl-david   { font-family: "David Libre", serif; font-size: calc(36.37 * var(--k)); padding: 0 calc(8 * var(--k)); }
+.lbl-ribeye  { font-family: "Ribeye Marrow", serif; font-size: calc(40 * var(--k)); }
+.lbl-pacif   { font-family: "Pacifico", cursive; font-size: calc(31.81 * var(--k)); padding-top: 0; }
+.lbl-anon    { font-family: "Anonymous Pro", monospace; font-size: calc(43.25 * var(--k)); }
+
+/* ---------- Neighborhology data card ---------- */
+.ncard2 { border: none; }
+.ncard2 img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.25s ease; }
+.ncard2 img.is-on { opacity: 1; }
+.ncard2__next {
+  height: calc(46.74 * var(--k));
+  padding: 0 calc(13.75 * var(--k));
+  background: #fff; color: #000;
+  border: calc(1.375 * var(--k)) solid #000;
+  font-family: "Roboto Mono", monospace; font-weight: 700;
+  font-size: calc(27.49 * var(--k)); line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.ncard2__next:hover { background: #000; color: #fff; }
+
+/* stacked image slices (DIA, Neighborhology) */
+.slices img { display: block; width: 100%; height: auto; }

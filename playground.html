@@ -18,6 +18,7 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
+  <link rel="stylesheet" href="nd.css?v=1">
   <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
@@ -26,6 +27,19 @@
   </script>
 </head>
 <body class="theme-playground">
+<!-- ND:START (new desktop design, Figma "portfolio-new"; phones use the layout below) -->
+<div class="nd">
+  <div class="nd-page" style="--ph:1117">
+    <aside class="nd-side">
+      <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
+      <a class="a f-b18" style="--x:60; --y:200" href="about.html">About</a>
+      <span class="nd-bar nd-bar--black f-l18" style="top:calc(231 * var(--k)); --tx:88" aria-current="page">Playground</span>
+      <a class="a f-b18" style="--x:60; --y:265" href="index.html">Projects</a>
+    </aside>
+    <img class="a" style="--x:0; --y:0; --w:1728; --h:1117" src="images/nd/playground.jpg" alt="Watercolor paintings, drawings and a flower illustration">
+  </div>
+</div>
+<!-- ND:END -->
   <!-- Mobile: bar + hamburger (replaces the side nav under 900px) -->
   <header class="mobile-bar">
     <a class="mobile-bar__name" href="index.html">Inbal Keller</a>
@@ -91,5 +105,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
+<script src="nd.js?v=1"></script>
 </body>
 </html>

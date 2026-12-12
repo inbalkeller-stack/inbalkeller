@@ -18,6 +18,7 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
+  <link rel="stylesheet" href="nd.css?v=1">
   <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
@@ -26,6 +27,23 @@
   </script>
 </head>
 <body class="theme-about">
+<!-- ND:START (new desktop design, Figma "portfolio-new"; phones use the layout below) -->
+<div class="nd">
+  <div class="nd-page" style="--ph:1117">
+    <aside class="nd-side">
+      <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
+      <span class="nd-bar nd-bar--black f-l18" style="top:calc(200 * var(--k)); --tx:79" aria-current="page">About</span>
+      <a class="a f-b18" style="--x:59; --y:235" href="playground.html">Playground</a>
+      <a class="a f-b18" style="--x:59; --y:265" href="index.html">Projects</a>
+    </aside>
+    <div class="a f-l18" style="--x:386; --y:193; --w:481"><p>HI! im Inbal. 25 years old from TLV. I play the oboe since I was 9, and have played in multiple orchestra &amp; ensembles since than. Ive been a part of The Israel Young Philharmonic Orchestra for 4 years.</p><p>&#8203;</p><p>I am Passionate about Illustrating &amp; researching new fields to implement into my designs. I was granted with a smile (thanks to my dentist) and hands on approach. </p></div>
+    <img class="a" style="--x:386; --y:484; --w:305; --h:304" src="images/nd/about-1.jpg" alt="Inbal with her camera at sunset" loading="lazy">
+    <img class="a" style="--x:711; --y:580; --w:306; --h:279" src="images/nd/about-2.jpg" alt="Home baked biscotti" loading="lazy">
+    <img class="a" style="--x:1036; --y:383; --w:305.4; --h:393.5" src="images/nd/about-3.jpg" alt="Inbal with her oboe" loading="lazy">
+    <img class="a" style="--x:1360; --y:481; --w:306; --h:399" src="images/nd/about-4.jpg" alt="Drawing in a sketchbook" loading="lazy">
+  </div>
+</div>
+<!-- ND:END -->
   <!-- Mobile: bar + hamburger (replaces the side nav under 900px) -->
   <header class="mobile-bar">
     <a class="mobile-bar__name" href="index.html">Inbal Keller</a>
@@ -70,5 +88,6 @@
 </div>
 
 <script src="script.js?v=30"></script>
+<script src="nd.js?v=1"></script>
 </body>
 </html>

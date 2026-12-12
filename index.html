@@ -18,6 +18,7 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
+  <link rel="stylesheet" href="nd.css?v=1">
   <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
@@ -30,6 +31,29 @@
   </script>
 </head>
 <body>
+<!-- ND:START (new desktop design, Figma "portfolio-new"; phones use the layout below) -->
+<div class="nd">
+  <div class="nd-page" style="--ph:1117">
+    <aside class="nd-side">
+      <a class="a f-logo" style="--x:61.2; --y:59" href="index.html">INBAL KELLER :)</a>
+      <p class="a f-l18" style="--x:59; --y:93; --w:306">Oboe player (musician) &amp; 4rd year visual communication design student</p>
+      <a class="a f-b18" style="--x:58; --y:199" href="about.html">About</a>
+      <a class="a f-b18" style="--x:58; --y:230" href="playground.html">Playground</a>
+      <span class="nd-bar nd-bar--black f-l18" style="top:calc(271 * var(--k))" aria-current="page">Projects</span>
+      <a class="a f-m16" style="--x:60; --y:313" href="neighborhology.html">illustrated infographics</a>
+      <a class="a f-m16" style="--x:60; --y:348" href="kabai.html">unity game</a>
+      <a class="a f-m16" style="--x:60; --y:383" href="missp.html">motion tittles</a>
+      <a class="a f-m16" style="--x:60; --y:418" href="dia.html">UXUI</a>
+      <span class="a f-m16 nd-muted" style="--x:60; --y:453" title="coming soon">Branding</span>
+    </aside>
+    <a class="a tile2" style="--x:383.4; --y:263; --w:633; --h:355" href="neighborhology.html" data-for="neighborhology.html"><img src="images/nd/home-neighb.jpg" alt="Neighborhology"><span class="tile2__label lbl-cute">Illustrated Infographics</span></a>
+    <a class="a tile2" style="--x:1037.2; --y:263; --w:631; --h:355" href="missp.html" data-for="missp.html"><img src="images/nd/home-motion-poster.jpg" alt="Miss Peregrine title sequence"><span class="tile2__label lbl-david">motion tittles</span></a>
+    <a class="a tile2" style="--x:62; --y:656; --w:628; --h:341" href="kabai.html" data-for="kabai.html"><video data-src="web-videos/home-24.mp4" poster="images/nd/home-unity-poster.jpg" muted loop playsinline aria-label="Kabai Hamangalim gameplay"></video><span class="tile2__label lbl-ribeye">Unity game</span></a>
+    <div class="a tile2" style="--x:708.8; --y:654; --w:555; --h:312"><img src="images/nd/home-crave.jpg" alt="Crave"><span class="tile2__label lbl-pacif">Branding-coming soon</span></div>
+    <a class="a tile2" style="--x:1282.2; --y:654; --w:386; --h:385.2" href="dia.html" data-for="dia.html"><img src="images/nd/home-dia.jpg" alt="Dia"><span class="tile2__label lbl-anon">UX|UI</span></a>
+  </div>
+</div>
+<!-- ND:END -->
 
   <!-- ============ MOBILE BAR + HAMBURGER (mobile only) ============ -->
   <header class="mobile-bar">
@@ -114,5 +138,6 @@
   </main>
 
   <script src="script.js?v=30"></script>
+<script src="nd.js?v=1"></script>
 </body>
 </html>
