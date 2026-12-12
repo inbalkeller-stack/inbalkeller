@@ -179,11 +179,11 @@
   }
   if (!reduce) nd.querySelectorAll('.nd-scr').forEach(function (el, i) { scramble(el, 150 + i * 90); });
 
-  /* ---------- home: hovering the projects shows all their names ---------- */
-  var page = nd.querySelector('.nd-page');
-  nd.querySelectorAll('.tile2').forEach(function (t) {
-    t.addEventListener('pointerenter', function () { page.classList.add('show-lbl'); });
-    t.addEventListener('pointerleave', function () { page.classList.remove('show-lbl'); });
+  /* ---------- home: hovering a project shows its own name (one at a time) ---------- */
+  var tiles = nd.querySelectorAll('.tile2'), lbls = nd.querySelectorAll('.tlbl');
+  Array.prototype.forEach.call(tiles, function (t, i) {
+    t.addEventListener('pointerenter', function () { t.classList.add('is-on'); if (lbls[i]) lbls[i].classList.add('is-on'); });
+    t.addEventListener('pointerleave', function () { t.classList.remove('is-on'); if (lbls[i]) lbls[i].classList.remove('is-on'); });
   });
 
   /* ---------- project content enters smoothly ---------- */
@@ -219,17 +219,19 @@
     });
   }
 
-  /* ---------- Playground: the postcards drift slowly all the time; the one under the
-     mouse stops, grows a little and casts a small shadow; drag to move one ---------- */
+  /* ---------- Playground: the postcards keep moving over the whole page and push away
+     from each other, so as much of every painting as possible is visible. The one under
+     the mouse stops, grows a little and casts a small shadow; drag to move one. ---------- */
   var pile = nd.querySelector('.pg-pile');
   if (pile) {
     var cards = Array.prototype.slice.call(pile.querySelectorAll('.pgc'));
     var topZ = cards.length, held = null;
+    var W = 1728, H = 1117;
     var st = cards.map(function (c) {
-      var ang = Math.random() * Math.PI * 2, sp = 8 + Math.random() * 10;   // design px per second
+      var ang = Math.random() * Math.PI * 2;
       return { c: c, x: parseFloat(c.style.getPropertyValue('--x')), y: parseFloat(c.style.getPropertyValue('--y')),
                w: parseFloat(c.style.getPropertyValue('--w')), h: parseFloat(c.style.getPropertyValue('--h')),
-               vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, hover: false };
+               vx: Math.cos(ang) * 20, vy: Math.sin(ang) * 20, hover: false };
     });
     st.forEach(function (s) {
       s.c.addEventListener('pointerenter', function () { s.hover = true; });
@@ -238,11 +240,38 @@
     var last = null;
     function tick(ts) {
       var dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts;
+      var n = st.length, i, j2;
+      // push apart where cards overlap (bigger overlap, stronger push)
+      for (i = 0; i < n; i++) for (j2 = i + 1; j2 < n; j2++) {
+        var a = st[i], b = st[j2];
+        var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+        var oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+        if (ox <= 0 || oy <= 0) continue;
+        var dx = (a.x + a.w / 2) - (b.x + b.w / 2), dy = (a.y + a.h / 2) - (b.y + b.h / 2);
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var f = Math.sqrt(ox * oy) * 0.9 * dt;
+        dx /= d; dy /= d;
+        a.vx += dx * f; a.vy += dy * f;
+        b.vx -= dx * f; b.vy -= dy * f;
+      }
       st.forEach(function (s) {
-        if (s.hover || s === held) return;
+        if (s.hover || s === held) { s.vx = 0; s.vy = 0; return; }
+        // a slow wander so the pile never freezes
+        s.vx += (Math.random() - 0.5) * 30 * dt; s.vy += (Math.random() - 0.5) * 30 * dt;
+        // keep the menu readable: cards are pushed out of its corner
+        if (s.x < 400 && s.y < 280) { s.vx += 70 * dt; s.vy += 70 * dt; }
+        // soft walls: stay on the page
+        if (s.x < 0) s.vx += 60 * dt; if (s.x + s.w > W) s.vx -= 60 * dt;
+        if (s.y < 0) s.vy += 60 * dt; if (s.y + s.h > H) s.vy -= 60 * dt;
+        var sp = Math.sqrt(s.vx * s.vx + s.vy * s.vy), max = 45, min = 8;
+        if (sp > max) { s.vx *= max / sp; s.vy *= max / sp; }
+        else if (sp < min && sp > 0) { s.vx *= min / sp; s.vy *= min / sp; }
         s.x += s.vx * dt; s.y += s.vy * dt;
-        if (s.x < 330 - s.w * 0.15 || s.x > 1728 - s.w * 0.85) { s.vx = -s.vx; s.x = Math.max(330 - s.w * 0.15, Math.min(1728 - s.w * 0.85, s.x)); }
-        if (s.y < -s.h * 0.15 || s.y > 1117 - s.h * 0.85) { s.vy = -s.vy; s.y = Math.max(-s.h * 0.15, Math.min(1117 - s.h * 0.85, s.y)); }
+        s.x = Math.max(-s.w * 0.1, Math.min(W - s.w * 0.9, s.x));
+        s.y = Math.max(-s.h * 0.1, Math.min(H - s.h * 0.9, s.y));
+        if (s.x < 390 && s.y < 290) {             // never cover the menu
+          if (390 - s.x < 290 - s.y) { s.x = 390; s.vx = Math.abs(s.vx); } else { s.y = 290; s.vy = Math.abs(s.vy); }
+        }
         s.c.style.setProperty('--x', s.x.toFixed(1));
         s.c.style.setProperty('--y', s.y.toFixed(1));
       });

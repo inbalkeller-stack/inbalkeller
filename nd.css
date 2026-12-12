@@ -128,7 +128,7 @@ img.a, video.a { display: block; object-fit: cover; }
   padding-left: calc(84 * var(--k));
   white-space: nowrap;
 }
-.nd .nd-bar--black  { background: #000; color: #fff; }
+.nd .nd-bar--black  { background: #ffec72; color: #000; }   /* the chosen tab (Inbal, Dec 12: #FFEC72, black text) */
 .nd-bar--yellow { background: var(--yellow); color: #000; }
 .nd-bar--grey   { background: var(--grey); color: #000; font-weight: 300; font-size: calc(16 * var(--k)); }
 a.nd-bar:hover { opacity: 0.85; }
@@ -155,8 +155,8 @@ a.nd-bar:hover { opacity: 0.85; }
   opacity: 0; transition: opacity 0.3s ease;
   pointer-events: none; z-index: 2;
 }
-.nd-page.show-lbl .tlbl { opacity: 1; }
-.nd-page.show-lbl .tile2 > img, .nd-page.show-lbl .tile2 > video { opacity: 0.67; }
+.tlbl.is-on { opacity: 1; }
+.tile2.is-on > img, .tile2.is-on > video { opacity: 0.67; }   /* only the project under the mouse */
 .lbl-cute    { font-family: "Cute Font", sans-serif; font-size: calc(31.81 * var(--k)); }
 .lbl-david   { font-family: "David Libre", serif; font-size: calc(36.37 * var(--k)); }
 .lbl-ribeye  { font-family: "Ribeye Marrow", serif; font-size: calc(40 * var(--k)); }
