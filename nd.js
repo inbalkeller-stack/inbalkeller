@@ -7,6 +7,16 @@
    - project content enters smoothly; home: hovering the projects shows all their names
    - Neighborhology NEXT card, Playground drifting postcard pile */
 (function () {
+  /* if the browser served an old saved copy of this page, load the newest one */
+  try {
+    var me = document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src);
+    if (me) fetch('version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+      v = (v || '').trim();
+      if (v && v !== me[1] && !new URLSearchParams(location.search).has('fresh' + v)) {
+        location.replace(location.pathname + '?fresh' + v + location.hash);
+      }
+    }).catch(function () {});
+  } catch (e) {}
   var desk = window.matchMedia('(min-width: 900px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nd = document.querySelector('.nd');
@@ -188,7 +198,7 @@
 
   /* ---------- project content enters smoothly ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var items = Array.prototype.slice.call(nd.querySelectorAll('.nd-content > .a:not(.nd-scr):not(.f-l20), .nd-content > .pg-pile > .pgc'));
+    var items = Array.prototype.slice.call(nd.querySelectorAll('.nd-content > .a:not(.nd-scr):not(.f-l20):not(.tlbl), .nd-content > .pg-pile > .pgc'));
     items.forEach(function (el) { el.classList.add('nd-in-wait'); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

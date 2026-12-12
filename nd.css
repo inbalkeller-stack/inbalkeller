@@ -151,7 +151,7 @@ a.nd-bar:hover { opacity: 0.85; }
 .tile2 > img, .tile2 > video { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
 .tlbl {
   display: flex; align-items: center; justify-content: center;
-  background: #ffec72; color: #000;   /* yellow is the new black */
+  background: #000; color: #fff;   /* the hover labels on the projects stay black (Inbal) */
   white-space: nowrap; line-height: normal;
   opacity: 0; transition: opacity 0.3s ease;
   pointer-events: none; z-index: 2;
