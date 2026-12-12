@@ -163,21 +163,26 @@ a.nd-bar:hover { opacity: 0.85; }
 .lbl-pacif   { font-family: "Pacifico", cursive; font-size: calc(31.81 * var(--k)); padding-bottom: calc(6 * var(--k)); }
 .lbl-anon    { font-family: "Anonymous Pro", monospace; font-size: calc(43.25 * var(--k)); }
 
-/* ---------- Neighborhology data card ---------- */
-.ncard2 { border: none; }
-.ncard2 img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.25s ease; }
-.ncard2 img.is-on { opacity: 1; }
-.ncard2__next {
-  height: calc(46.74 * var(--k));
-  padding: 0 calc(13.75 * var(--k));
-  background: #fff; color: #000;
-  border: calc(1.375 * var(--k)) solid #000;
-  font-family: "Roboto Mono", monospace; font-weight: 700;
-  font-size: calc(27.49 * var(--k)); line-height: 1;
-  cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-}
-.ncard2__next:hover { background: #000; color: #fff; }
+/* ---------- Neighborhology data card: live text, sharp at every size ---------- */
+.ncard2 { background: #fff; border: max(1px, calc(1.375 * var(--k))) solid #15165078; overflow: hidden; }
+.nc { display: none; height: 100%; padding: calc(70 * var(--k)) calc(28 * var(--k)) calc(24 * var(--k)); color: #d7262e; font-family: "Rubik", sans-serif; }
+.nc.is-on { display: flex; flex-direction: column; animation: nc-in 0.4s ease; }
+@keyframes nc-in { from { opacity: 0; } }
+.nc h4 { margin: 0; font-weight: 400; font-size: calc(34 * var(--k)); line-height: 1.1; }
+.nc__idx { margin-top: calc(10 * var(--k)) !important; font-weight: 300; font-size: calc(13 * var(--k)); }
+.nc b { font-weight: 600; }
+.nc hr { border: 0; border-top: max(1px, calc(1.2 * var(--k))) dashed #d7262e; margin: calc(26 * var(--k)) 0; width: 100%; }
+.nc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+.nc li { display: flex; align-items: center; justify-content: space-between; font-weight: 300; font-size: calc(13 * var(--k)); line-height: 1.2; }
+.nc li img { width: calc(22 * var(--k)); height: calc(28 * var(--k)); object-fit: contain; }
+.nc__logo { width: calc(90 * var(--k)); align-self: center; }
+.ncard2__nav { display: flex; align-items: center; justify-content: space-between; font-family: "Rubik", sans-serif; }
+.ncard2__btn { position: relative; padding: 0; border: 0; background: none; cursor: pointer; color: #000;
+  font-family: "Rubik", sans-serif; font-weight: 400; font-size: calc(18 * var(--k)); }
+.ncard2__btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-3 * var(--k)); height: max(1px, calc(1.3 * var(--k)));
+  background: currentColor; transform: scaleX(0); transform-origin: left center; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.ncard2__btn:hover::after, .ncard2__btn:focus-visible::after { transform: scaleX(1); }
+.ncard2__n { font-weight: 300; font-size: calc(14 * var(--k)); }
 
 /* stacked image slices (DIA, Neighborhology) */
 .slices img { display: block; width: 100%; height: auto; }

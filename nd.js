@@ -206,18 +206,16 @@
     requestAnimationFrame(function () { items.forEach(function (el) { io.observe(el); }); });
   }
 
-  /* ---------- Neighborhology: NEXT shows the next neighborhood card ---------- */
-  var card = nd.querySelector('.ncard2');
-  var next = nd.querySelector('.ncard2__next');
-  if (card && next) {
-    var imgs = card.querySelectorAll('img'), ci = 0;
-    next.addEventListener('click', function () {
-      imgs[ci].classList.remove('is-on');
-      ci = (ci + 1) % imgs.length;
-      imgs[ci].loading = 'eager';
-      imgs[ci].classList.add('is-on');
+  /* ---------- Neighborhology: PREV / NEXT go through the 12 neighbourhood cards ---------- */
+  var ncs = nd.querySelectorAll('.nc'), nn = nd.querySelector('.ncard2__n'), ci = 0;
+  nd.querySelectorAll('.ncard2__btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      ncs[ci].classList.remove('is-on');
+      ci = (ci + parseInt(btn.getAttribute('data-d'), 10) + ncs.length) % ncs.length;
+      ncs[ci].classList.add('is-on');
+      if (nn) nn.textContent = (ci + 1) + '/' + ncs.length;
     });
-  }
+  });
 
   /* ---------- Playground: the postcards keep moving over the whole page and push away
      from each other, so as much of every painting as possible is visible. The one under
