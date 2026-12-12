@@ -239,6 +239,7 @@
     function tick(ts) {
       var dt = last === null ? 0 : Math.min(0.05, (ts - last) / 1000); last = ts;
       var n = st.length, i, j2;
+      var sd = Math.max(0, (innerWidth / k() - 1728) / 2), L = -sd, R = W + sd;   // use the whole screen width
       // push apart where cards overlap (bigger overlap, stronger push)
       for (i = 0; i < n; i++) for (j2 = i + 1; j2 < n; j2++) {
         var a = st[i], b = st[j2];
@@ -259,13 +260,13 @@
         // keep the menu readable: cards are pushed out of its corner
         if (s.x < 400 && s.y < 280) { s.vx += 70 * dt; s.vy += 70 * dt; }
         // soft walls: stay on the page
-        if (s.x < 0) s.vx += 60 * dt; if (s.x + s.w > W) s.vx -= 60 * dt;
+        if (s.x < L) s.vx += 60 * dt; if (s.x + s.w > R) s.vx -= 60 * dt;
         if (s.y < 0) s.vy += 60 * dt; if (s.y + s.h > H) s.vy -= 60 * dt;
         var sp = Math.sqrt(s.vx * s.vx + s.vy * s.vy), max = 45, min = 8;
         if (sp > max) { s.vx *= max / sp; s.vy *= max / sp; }
         else if (sp < min && sp > 0) { s.vx *= min / sp; s.vy *= min / sp; }
         s.x += s.vx * dt; s.y += s.vy * dt;
-        s.x = Math.max(-s.w * 0.1, Math.min(W - s.w * 0.9, s.x));
+        s.x = Math.max(L - s.w * 0.1, Math.min(R - s.w * 0.9, s.x));
         s.y = Math.max(-s.h * 0.1, Math.min(H - s.h * 0.9, s.y));
         if (s.x < 390 && s.y < 290) {             // never cover the menu
           if (390 - s.x < 290 - s.y) { s.x = 390; s.vx = Math.abs(s.vx); } else { s.y = 290; s.vy = Math.abs(s.vy); }
