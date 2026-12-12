@@ -212,7 +212,7 @@
         el.classList.remove('nd-in-wait');
         setTimeout(function () { el.style.transitionDelay = ''; }, 1500);
       });
-    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.01 });
+    }, { rootMargin: '0px', threshold: 0 });
     requestAnimationFrame(function () { items.forEach(function (el) { io.observe(el); }); });
   }
 
