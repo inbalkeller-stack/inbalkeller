@@ -257,7 +257,7 @@ a.nd-bar:hover { opacity: 0.85; }
 .nd-top {
   --k: min(100vw / 1728, 100dvh / 1117);
   position: fixed; z-index: 20;
-  right: calc(max(0px, (100vw - 1728 * var(--k)) / 2) + 40 * var(--k)); bottom: calc(36 * var(--k));
+  right: max(16px, calc((100vw - 1728 * var(--k)) / 2 - 30 * var(--k))); bottom: calc(140 * var(--k));
   display: flex; align-items: center; gap: calc(10 * var(--k));
   padding: 0; border: 0; background: none; cursor: pointer; color: #000;
   font-family: "Rubik", sans-serif; font-weight: 300;
@@ -265,9 +265,9 @@ a.nd-bar:hover { opacity: 0.85; }
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 .nd-top.is-on { opacity: 1; pointer-events: auto; transform: none; }
-.nd-top__a { font-size: calc(30 * var(--k)); line-height: 1; font-weight: 400; }
+.nd-top__a { font-size: calc(48 * var(--k)); line-height: 1; font-weight: 400; }
 .nd-top__t {
-  font-size: calc(16 * var(--k)); white-space: nowrap;
+  font-size: calc(18 * var(--k)); white-space: nowrap;
   opacity: 0; transform: translateX(calc(10 * var(--k)));
   transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
