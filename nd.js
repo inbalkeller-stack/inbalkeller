@@ -216,6 +216,15 @@
     requestAnimationFrame(function () { items.forEach(function (el) { io.observe(el); }); });
   }
 
+  /* ---------- DIA micro animations: cycle each avatar's Figma variants ---------- */
+  nd.querySelectorAll('.ma').forEach(function (m) {
+    var f = m.querySelectorAll('img'), i = 0, t = parseFloat(m.getAttribute('data-t')) || 0.5;
+    m.style.setProperty('--fade', Math.min(t, 1.2) + 's');
+    var step = Math.max(380, t * 1000 + 300);
+    if (reduce || f.length < 2) return;
+    setInterval(function () { f[i].classList.remove('is-on'); i = (i + 1) % f.length; f[i].classList.add('is-on'); }, step);
+  });
+
   /* ---------- back to top ---------- */
   var topBtn = nd.querySelector('.nd-top');
   if (topBtn) {

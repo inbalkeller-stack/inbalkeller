@@ -251,7 +251,10 @@ a.nd-bar:hover { opacity: 0.85; }
 .nd-ghost { z-index: 3; pointer-events: none !important; }
 
 /* DIA: the app recordings play inside the phones, trimmed to the phone outline (no lavender background) */
-.dia-v { clip-path: inset(calc(var(--ct) * var(--k)) calc(var(--cr) * var(--k)) calc(var(--cb) * var(--k)) calc(var(--cl) * var(--k)) round calc(20 * var(--k))); }
+.dia-v { object-fit: fill !important; clip-path: inset(calc(var(--ct) * var(--k)) calc(var(--cr) * var(--k)) calc(var(--cb) * var(--k)) calc(var(--cl) * var(--k)) round calc(var(--cr2) * var(--k))); }
+/* DIA micro animations: the Figma variants swap like the prototype */
+.ma img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--fade, 0.25s) ease; }
+.ma img.is-on { opacity: 1; }
 
 /* ---------- back to top: a small sticky arrow, "back to top" appears on hover ---------- */
 .nd-top {
