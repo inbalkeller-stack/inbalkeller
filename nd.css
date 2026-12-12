@@ -22,7 +22,7 @@
 }
 @media (min-width: 900px) {
   body > *:not(.nd):not(script) { display: none !important; }
-  html, body { background: #fffff9 !important; color: #000; }
+  html, body { background: #000 !important; color: #000; }   /* around the frame, like the Figma presentation */
   body { overflow-x: hidden; }
   html.intro body, body.is-loading { overflow: auto !important; overflow-x: hidden !important; }
 }
@@ -31,10 +31,7 @@
 .nd {
   --bg: #fffff9;
   --grey: #d9d9d9;
-  --yellow: #ffec72;
-  container-type: inline-size;
-  width: 100%;
-  background: var(--bg);
+  background: #000;
   color: #000;
   font-family: "Rubik", system-ui, sans-serif;
   font-weight: 300;
@@ -43,21 +40,18 @@
 .nd * { box-sizing: border-box; }
 .nd p { margin: 0; }
 .nd a { color: inherit; text-decoration: none; }
+/* The page is the Figma frame (1728 wide), fitted to the screen and centred.
+   One scale for everything, so the menu sits in exactly the same spot on every page. */
 .nd-page {
-  --k: calc(100cqw / 1728);
-  --ks: min(100cqw / 1728, 100dvh / 1117);   /* the menu: same size on every page */
+  --k: min(100vw / 1728, 100dvh / 1117);
   position: relative;
-  width: 100%;
+  width: calc(1728 * var(--k));
   height: calc(var(--ph) * var(--k));
-  min-height: 100vh;
-  overflow: hidden;
+  margin: 0 auto;
+  background: var(--bg);
+  overflow: clip;
 }
-/* one-screen pages (home, about, playground): the whole Figma frame fits the screen, no scrolling */
-.nd-page.fit {
-  --k: var(--ks);
-  height: 100dvh;
-  min-height: 0;
-}
+.nd-content { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 1; }
 @media (min-width: 900px) {
   html:has(.nd-page.fit), body:has(.nd-page.fit) { overflow: hidden !important; height: 100%; }
 }
@@ -85,13 +79,12 @@ img.a, video.a { display: block; object-fit: cover; }
 
 /* ---------- sidebar (stays put while the page scrolls) ---------- */
 .nd-side {
-  position: fixed;
+  position: sticky;
   z-index: 5;
-  left: 0; top: 0;
+  top: 0;
   width: calc(366 * var(--k));
   height: calc(600 * var(--k));
   pointer-events: none;
-  --k: var(--ks);
 }
 .nd-side > * { pointer-events: auto; }
 .nd-side a { -webkit-tap-highlight-color: transparent; }
@@ -102,12 +95,12 @@ img.a, video.a { display: block; object-fit: cover; }
   position: absolute; left: 0; top: 0;
   width: calc(366 * var(--k)); height: calc(25 * var(--k));
   background: var(--grey);
-  transform: scaleX(0); transform-origin: left center;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.65, 0, 0.35, 1);
   pointer-events: none !important;
 }
-.nd-hov.is-on { transform: scaleX(1); }
-.nd-hov.no-move { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.nd-hov.is-on { clip-path: inset(0 0 0 0); }
+.nd-hov.no-move { transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 .nd-side a.a:not(.f-r18):not(.f-logo) {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -224,3 +217,24 @@ a.nd-bar:hover { opacity: 0.85; }
   cursor: grab; clip-path: inset(0 0 2px 0);
 }
 .fbx2 model-viewer:active { cursor: grabbing; }
+
+/* ---------- project pages: a small arrow closes / opens the menu ---------- */
+.nd-toggle {
+  position: absolute; left: calc(322 * var(--k)); top: calc(53 * var(--k));
+  width: calc(36 * var(--k)); height: calc(36 * var(--k));
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: "Rubik", sans-serif; font-weight: 400; font-size: calc(30 * var(--k)); line-height: 1; color: #000;
+  transition: left 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.nd-toggle:hover { font-weight: 500; }
+.nd-side > *:not(.nd-toggle) { transition: opacity 0.35s ease, translate 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
+.nd-page.nav-off .nd-side > *:not(.nd-toggle) { opacity: 0; translate: calc(-120 * var(--k)) 0; pointer-events: none; }
+.nd-page.nav-off .nd-toggle { left: calc(18 * var(--k)); }
+/* the project grows into the free space and keeps its proportions (right edge stays) */
+.nd-content { transform-origin: calc(1668 * var(--k)) 0; transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1); }
+.nd-page.nav-off .nd-content { transform: scale(1.2543); }
+.nd-page.nav-off { height: calc(var(--ph) * var(--k) * 1.2543); }
+.nd-page { transition: height 0.55s cubic-bezier(0.65, 0, 0.35, 1); }
+
+/* ---------- page change: the new block slides in, its text glides a little to the right ---------- */
+.nd-ghost { z-index: 3; pointer-events: none !important; }

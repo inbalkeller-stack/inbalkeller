@@ -1,7 +1,9 @@
 /* New desktop design (screens >= 900px).
    - starts the .nd videos, stops the hidden phone-layout videos
    - menu: one grey hover box that enters from the left and glides between rows
-   - between pages: the selected block goes back to the left, the new one comes in from the left
+   - between pages: the old block slides back left while the new one slides in from the left
+   - changing text (project headers, about) is revealed through scrambled letters
+   - project pages: an arrow closes / opens the menu
    - project content enters smoothly; home: hovering the projects shows all their names
    - Neighborhology NEXT card, Playground drifting postcard pile */
 (function () {
@@ -62,50 +64,120 @@
   });
   side.addEventListener('pointerleave', function () { hov.classList.remove('is-on'); hovTop = null; });
 
-  /* ---------- changing pages: the selected block goes back to the left,
-     and on the next page the new one comes in from the left ---------- */
+  /* ---------- changing pages: at the same moment the old block slides back to the left
+     and the new block slides in from the left on the chosen row; its text glides a little
+     to the right. Then the next page opens with everything already in place. ---------- */
   function rowOf(el) { if (!el) return null; var m = /([\d.]+)\s*\*/.exec(el.style.top || ''); return m ? parseFloat(m[1]) : null; }
-  var DEST = {   // active (black) row and open-project (grey) row of every page
-    'index.html': [271, null], 'about.html': [199, null], 'playground.html': [230, null],
-    'neighborhology.html': [271, 313], 'kabai.html': [271, 348], 'missp.html': [271, 383], 'dia.html': [271, 418]
+  var DEST = {   // [black row, black label, grey row, grey label]
+    'index.html': [271, 'Projects', null], 'about.html': [199, 'About', null], 'playground.html': [230, 'Playground', null],
+    'neighborhology.html': [271, 'Projects', 313, 'illustrated infographics'], 'kabai.html': [271, 'Projects', 348, 'unity game'],
+    'missp.html': [271, 'Projects', 383, 'motion tittles'], 'dia.html': [271, 'Projects', 418, 'UXUI']
   };
   var myA = rowOf(active), myC = rowOf(current);
-  function retract(el) {
-    el.style.transition = 'transform 0.3s cubic-bezier(0.65, 0, 0.35, 1)';
-    el.style.transformOrigin = 'left center';
-    el.style.transform = 'scaleX(0)';
+  var EASE = 'cubic-bezier(0.65, 0, 0.35, 1)', DUR = 0.45;
+  function retract(el) {          // slides back to the left (wiped, text never squeezed)
+    el.style.transition = 'clip-path ' + DUR + 's ' + EASE;
+    el.style.clipPath = 'inset(0 100% 0 0)';
   }
-  function enterFromLeft(el, delay) {
-    el.style.transition = 'none';
-    el.style.transformOrigin = 'left center';
-    el.style.transform = 'scaleX(0)';
-    el.getBoundingClientRect();
-    el.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) ' + (delay || 0) + 's';
-    el.style.transform = '';
-    setTimeout(function () { el.style.transition = ''; }, 700 + (delay || 0) * 1000);
+  function ghost(row, label, color) {
+    var g = document.createElement('span');
+    g.className = 'nd-bar nd-bar--' + color + ' nd-ghost' + (color === 'black' ? ' f-l18' : '');
+    g.style.top = 'calc(' + row + ' * var(--k))';
+    g.style.clipPath = 'inset(0 100% 0 0)';
+    var t = document.createElement('span');
+    t.textContent = label;
+    t.style.display = 'inline-block';
+    t.style.transform = 'translateX(calc(-26 * var(--k)))';
+    t.style.opacity = '0';
+    g.appendChild(t);
+    side.appendChild(g);
+    g.getBoundingClientRect();
+    g.style.transition = 'clip-path ' + DUR + 's ' + EASE;
+    g.style.clipPath = 'inset(0 0 0 0)';
+    t.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.3s ease 0.12s';
+    t.style.transform = 'none';
+    t.style.opacity = '1';
   }
   nd.addEventListener('click', function (e) {
     var a = e.target.closest('a[href]');
     if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return;
-    var href = (a.getAttribute('href') || '').split(/[?#]/)[0];
-    var d = DEST[href];
+    var d = DEST[(a.getAttribute('href') || '').split(/[?#]/)[0]];
     if (!d) return;
-    var wait = false;
-    if (active && myA !== d[0]) { retract(active); wait = true; }
-    if (current && myC !== d[1] && !(hov.classList.contains('is-on') && hovTop === myC)) { retract(current); wait = true; }
-    try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), a: myA, c: myC, h: hov.classList.contains('is-on') ? hovTop : null })); } catch (x) {}
-    if (wait && !reduce) {
+    var moved = false;
+    hov.classList.remove('is-on');
+    if (myA !== d[0]) { if (active) retract(active); ghost(d[0], d[1], 'black'); moved = true; }
+    if (myC !== d[2]) { if (current) retract(current); if (d[2] != null) ghost(d[2], d[3], 'grey'); moved = true; }
+    try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), a: d[0], c: d[2] })); } catch (x) {}
+    if (moved && !reduce) {
       e.preventDefault();
-      setTimeout(function () { window.location.href = a.href; }, 300);
+      setTimeout(function () { window.location.href = a.href; }, DUR * 1000 + 60);
     }
   });
+  function enterFromLeft(el, delay) {
+    el.style.transition = 'none';
+    el.style.clipPath = 'inset(0 100% 0 0)';
+    el.getBoundingClientRect();
+    el.style.transition = 'clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1) ' + (delay || 0) + 's';
+    el.style.clipPath = 'inset(0 0 0 0)';
+    setTimeout(function () { el.style.transition = ''; el.style.clipPath = ''; }, 700 + (delay || 0) * 1000);
+  }
   var prev = null;
   try { prev = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
-  if (prev && Date.now() - prev.t > 4000) prev = null;
-  if (!reduce) {
-    if (active && !(prev && prev.a === myA)) enterFromLeft(active, 0.05);
-    if (current && !(prev && (prev.c === myC || prev.h === myC))) enterFromLeft(current, 0.15);
+  if (prev && Date.now() - prev.t > 5000) prev = null;
+  if (!reduce && !prev) {            // first page of the visit: blocks come in from the left
+    if (active) enterFromLeft(active, 0.05);
+    if (current) enterFromLeft(current, 0.15);
   }
+
+  /* ---------- project pages: the arrow closes / opens the menu (remembered) ---------- */
+  var toggle = nd.querySelector('.nd-toggle'), pg = nd.querySelector('.nd-page');
+  if (toggle) {
+    function setNav(off, instant) {
+      if (instant) { pg.style.transition = 'none'; pg.querySelector('.nd-content').style.transition = 'none'; }
+      pg.classList.toggle('nav-off', off);
+      toggle.textContent = off ? '→' : '←';
+      toggle.setAttribute('aria-expanded', off ? 'false' : 'true');
+      toggle.setAttribute('aria-label', off ? 'Open the menu' : 'Close the menu');
+      if (instant) { pg.getBoundingClientRect(); pg.style.transition = ''; pg.querySelector('.nd-content').style.transition = ''; }
+    }
+    var saved = false; try { saved = localStorage.getItem('ndNavOff') === '1'; } catch (x) {}
+    setNav(saved, true);
+    toggle.addEventListener('click', function () {
+      var off = !pg.classList.contains('nav-off');
+      setNav(off, false);
+      try { localStorage.setItem('ndNavOff', off ? '1' : '0'); } catch (x) {}
+    });
+  }
+
+  /* ---------- changing text: scrambled letters until it is revealed ---------- */
+  var GLYPHS = 'sklhbsoujndlkb&*%^&ndrtnsr#@$?!/<>{}=+qwxzvjhgfp';
+  function scramble(el, delay) {
+    var nodes = [];
+    (function walk(n) {
+      n.childNodes.forEach(function (c) {
+        if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push({ n: c, txt: c.nodeValue });
+        else if (c.nodeType === 1) walk(c);
+      });
+    })(el);
+    if (!nodes.length) return;
+    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0);
+    var dur = Math.min(1400, 350 + total * 6), start = null;
+    function rnd() { return GLYPHS[(Math.random() * GLYPHS.length) | 0]; }
+    nodes.forEach(function (o) { o.n.nodeValue = o.txt.replace(/\S/g, rnd); });
+    function frame(ts) {
+      if (start === null) start = ts + (delay || 0);
+      var p = Math.max(0, Math.min(1, (ts - start) / dur)), shown = Math.floor(p * total), i = 0;
+      nodes.forEach(function (o) {
+        var out = '';
+        for (var j = 0; j < o.txt.length; j++, i++) { var ch = o.txt[j]; out += (i < shown || /\s/.test(ch)) ? ch : rnd(); }
+        o.n.nodeValue = out;
+      });
+      if (p < 1) requestAnimationFrame(frame);
+      else nodes.forEach(function (o) { o.n.nodeValue = o.txt; });
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduce) nd.querySelectorAll('.nd-scr').forEach(function (el, i) { scramble(el, 150 + i * 90); });
 
   /* ---------- home: hovering the projects shows all their names ---------- */
   var page = nd.querySelector('.nd-page');
@@ -116,7 +188,7 @@
 
   /* ---------- project content enters smoothly ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var items = Array.prototype.slice.call(nd.querySelectorAll('.nd-page > .a:not(.nd-scr):not(.f-l20), .nd-page > .pg-pile > .pgc'));
+    var items = Array.prototype.slice.call(nd.querySelectorAll('.nd-content > .a:not(.nd-scr):not(.f-l20), .nd-content > .pg-pile > .pgc'));
     items.forEach(function (el) { el.classList.add('nd-in-wait'); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
