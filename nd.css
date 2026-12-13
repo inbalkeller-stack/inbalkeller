@@ -318,3 +318,37 @@ a.nd-bar:hover { opacity: 0.85; }
 .nd-content p, .nd-content .nd-scr { text-wrap: pretty; }
 .reel { box-sizing: border-box; }   /* screen inside the phone is exactly 9:16, so her reels fit with no crop */
 .reel button:focus { outline: none; } .reel button:focus-visible { outline: 2px solid #ffec72; outline-offset: 2px; }
+
+/* ================= NEW PHONE DESIGN (Figma mobile frames, 393 x 852) — Dec 13 ================= */
+.nm { display: none; }
+@media (max-width: 899px) {
+  body:has(.nm) > *:not(.nm):not(script) { display: none !important; }
+  html:has(.nm), body:has(.nm) { background: #fff !important; overflow: hidden !important; height: 100%; }
+  .nm { display: block; position: fixed; inset: 0; background: #fff; overflow: hidden;
+        --m: min(calc(100vw / 393), calc(100dvh / 852)); }
+  .nm-page { position: absolute; left: 50%; top: 50%; width: calc(393 * var(--m)); height: calc(852 * var(--m));
+             transform: translate(-50%, -50%); font-family: "Rubik", sans-serif; color: #000; }
+  .nm .m { position: absolute; left: calc(var(--x) * var(--m)); top: calc(var(--y) * var(--m)); margin: 0; }
+  .nm .m[style*="--w"] { width: calc(var(--w) * var(--m)); }
+  .nm .m[style*="--h"] { height: calc(var(--h) * var(--m)); }
+  .nm .nm-tile { display: block; outline: 1px solid #000; background: #fff; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  .nm .nm-tile img, .nm .nm-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nm .nm-tile:active { opacity: 0.67; }
+  .nm-logo { font-weight: 700; font-size: calc(20 * var(--m)); line-height: calc(25 * var(--m)); color: #000; text-decoration: none; }
+  .nm-sub  { font-weight: 300; font-size: calc(16 * var(--m)); line-height: calc(21 * var(--m)); }
+  .nm-text { font-weight: 300; font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m)); }
+  .nm-text p { margin: 0; }
+  .nm-hint { font-weight: 500; font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m)); color: #d0bdbd; text-align: center; white-space: nowrap; }
+  .nm-bar { position: absolute; left: calc((393 * var(--m) - 100vw) / 2); width: 100vw; top: calc(var(--y) * var(--m)); height: calc(50 * var(--m)); box-sizing: border-box;
+            padding: calc(10 * var(--m)) 0 0 calc((100vw - 393 * var(--m)) / 2 + 44 * var(--m)); font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m));
+            font-weight: 500; color: #000; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .nm-bar.is-on { background: #ffec72; font-weight: 300; animation: nmIn 0.45s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .nm-line { border-bottom: 0.5px solid #000; }
+  @keyframes nmIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .nm-bar.is-leaving { background: #ffec72; transition: clip-path 0.4s cubic-bezier(0.65, 0, 0.35, 1); clip-path: inset(0 0 0 0); }
+  .nm-cycle img.m { opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; transform: scale(0.97); object-fit: cover; }
+  .nm-cycle img.m.is-on { opacity: 1; transform: scale(1); }
+  .nm-pg { position: absolute; inset: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+  .nm-pg img.m { box-shadow: 0 calc(4 * var(--m)) calc(12 * var(--m)) rgba(0,0,0,0.12); }
+  .nm-pg.is-paused + * , .nm-pg.is-paused { }
+}
