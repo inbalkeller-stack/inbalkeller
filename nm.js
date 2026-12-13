@@ -85,6 +85,28 @@
     });
   });
 
+
+  /* pressing a project shows its name (same label as hovering on the computer), just above-left of the finger */
+  var lbl = nm.querySelector('.nm-lbl');
+  if (lbl) nm.querySelectorAll('.nm-tile[data-lbl]').forEach(function (t) {
+    var id = null;
+    function place(e) {
+      var w = lbl.offsetWidth, h = lbl.offsetHeight, x = e.clientX - w - 14, y = e.clientY - h - 14;
+      x = Math.max(6, Math.min(x, innerWidth - w - 6)); y = Math.max(6, y);
+      lbl.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+    t.addEventListener('pointerdown', function (e) {
+      id = e.pointerId;
+      lbl.textContent = t.getAttribute('data-lbl');
+      lbl.className = 'nm-lbl is-on ' + t.getAttribute('data-lc');
+      t.classList.add('is-on'); place(e);
+    });
+    t.addEventListener('pointermove', function (e) { if (e.pointerId === id) place(e); });
+    function off() { id = null; lbl.classList.remove('is-on'); t.classList.remove('is-on'); }
+    t.addEventListener('pointerup', function () { setTimeout(off, 180); });
+    t.addEventListener('pointercancel', off); t.addEventListener('pointerleave', off);
+    t.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  });
   /* menu: pressing a bar fills it yellow; letting go slides the bars so the chosen one is on top, then the page opens */
   var ORDER = ['index.html', 'playground.html', 'about.html'], going = false;
   var bars = Array.prototype.slice.call(nm.querySelectorAll('.nm-bar'));
