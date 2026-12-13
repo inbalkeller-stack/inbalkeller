@@ -316,3 +316,5 @@ a.nd-bar:hover { opacity: 0.85; }
 .gifx img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .gifx img.is-on { opacity: 1; }
 .nd-content p, .nd-content .nd-scr { text-wrap: pretty; }
+.reel { box-sizing: border-box; }   /* screen inside the phone is exactly 9:16, so her reels fit with no crop */
+.reel button:focus { outline: none; } .reel button:focus-visible { outline: 2px solid #ffec72; outline-offset: 2px; }
