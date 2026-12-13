@@ -187,6 +187,14 @@
     }
     requestAnimationFrame(frame);
   }
+  /* no single word left alone on the last line (Inbal, Dec 13) */
+  nd.querySelectorAll('.nd-content p, .nd-content .nd-scr, .nd-side p').forEach(function (el) {
+    (el.querySelectorAll('p').length ? el.querySelectorAll('p') : [el]).forEach(function (p) {
+      var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), n, last = null;
+      while ((n = w.nextNode())) if (/\S/.test(n.nodeValue)) last = n;
+      if (last) last.nodeValue = last.nodeValue.replace(/\s+(\S+)\s*$/, '\u00a0$1');
+    });
+  });
   if (!reduce) nd.querySelectorAll('.nd-scr').forEach(function (el, i) { scramble(el, 150 + i * 90); });
 
   /* ---------- home: hovering a project shows its own name (one at a time) ---------- */
@@ -223,6 +231,13 @@
     var step = Math.max(380, t * 1000 + 300);
     if (reduce || f.length < 2) return;
     setInterval(function () { f[i].classList.remove('is-on'); i = (i + 1) % f.length; f[i].classList.add('is-on'); }, step);
+  });
+
+  /* ---------- Crave GIFs: two frames swap every 0.2s, hard cut like the original GIF ---------- */
+  nd.querySelectorAll('.gifx').forEach(function (g) {
+    var f = g.querySelectorAll('img'), i = 0, t = (parseFloat(g.getAttribute('data-t')) || 0.2) * 1000;
+    if (f.length < 2) return;
+    setInterval(function () { f[i].classList.remove('is-on'); i = (i + 1) % f.length; f[i].classList.add('is-on'); }, t);
   });
 
   /* ---------- Crave reels: tap to play/pause, sound button, story progress bar ---------- */
