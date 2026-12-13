@@ -225,6 +225,22 @@
     setInterval(function () { f[i].classList.remove('is-on'); i = (i + 1) % f.length; f[i].classList.add('is-on'); }, step);
   });
 
+  /* ---------- Crave reels: tap to play/pause, sound button, story progress bar ---------- */
+  nd.querySelectorAll('.reel').forEach(function (r) {
+    var v = r.querySelector('video'), bar = r.querySelector('.reel__bar i');
+    r.querySelector('.reel__play').addEventListener('click', function () {
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    });
+    r.querySelector('.reel__snd').addEventListener('click', function () {
+      v.muted = !v.muted; r.classList.toggle('is-sound', !v.muted);
+      r.querySelector('.reel__snd').setAttribute('aria-label', v.muted ? 'Sound on' : 'Sound off');
+      if (v.paused) v.play();
+    });
+    v.addEventListener('play', function () { r.classList.remove('is-paused'); });
+    v.addEventListener('pause', function () { r.classList.add('is-paused'); });
+    v.addEventListener('timeupdate', function () { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+  });
+
   /* ---------- back to top ---------- */
   var topBtn = nd.querySelector('.nd-top');
   if (topBtn) {

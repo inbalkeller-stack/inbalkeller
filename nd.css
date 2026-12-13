@@ -52,7 +52,10 @@
   overflow: visible clip;   /* the menu bars may run out to the screen edge */
   --side: max(0px, (100vw - 1728 * var(--k)) / 2);   /* empty space left of the page */
 }
-.nd-content { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }   /* no stacking context: the data card can sit above the menu */
+.nd-content { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+/* the project sits above the menu bars when they meet (Inbal); the menu stays clickable where nothing covers it */
+.nd-content > * { pointer-events: auto; z-index: 7; }
+.nd-content > .slices { pointer-events: none; }   /* pictures only: clicks reach the menu through their empty background */
 @media (min-width: 900px) {
   html:has(.nd-page.fit), body:has(.nd-page.fit) { overflow: hidden !important; height: 100%; }
 }
@@ -279,3 +282,30 @@ a.nd-bar:hover { opacity: 0.85; }
 /* Crave page: its own cream background (Figma) */
 .nd-page.crave { background: #fdfbec; }
 @media (min-width: 900px) { html:has(.nd-page.crave), body:has(.nd-page.crave), .nd:has(.nd-page.crave) { background: #fdfbec !important; } }
+
+/* ---------- Crave: reels in an iPhone, like viewed on Instagram ---------- */
+.reel { background: #111; border-radius: calc(50 * var(--k)); padding: calc(11 * var(--k));
+  box-shadow: 0 0 0 calc(2 * var(--k)) #2a2a2a inset, 0 calc(10 * var(--k)) calc(30 * var(--k)) rgba(0,0,0,0.18); }
+.reel::before { /* dynamic island */
+  content: ""; position: absolute; z-index: 3; left: 50%; top: calc(22 * var(--k)); transform: translateX(-50%);
+  width: calc(96 * var(--k)); height: calc(28 * var(--k)); border-radius: calc(14 * var(--k)); background: #000; }
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(40 * var(--k)); background: #000; }
+.reel__bar { position: absolute; z-index: 3; left: calc(28 * var(--k)); right: calc(28 * var(--k)); top: calc(62 * var(--k));
+  height: max(2px, calc(2.5 * var(--k))); background: rgba(255,255,255,0.35); border-radius: 2px; overflow: hidden; }
+.reel__bar i { display: block; height: 100%; width: 0; background: #fff; }
+.reel__user { position: absolute; z-index: 3; left: calc(28 * var(--k)); top: calc(76 * var(--k));
+  display: flex; align-items: center; gap: calc(8 * var(--k)); color: #fff; font-family: "Rubik", sans-serif; font-weight: 500;
+  font-size: calc(14 * var(--k)); text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+.reel__user img { width: calc(30 * var(--k)); height: calc(30 * var(--k)); border-radius: 50%; border: calc(1.5 * var(--k)) solid #fff; background: #fdfbec; }
+.reel button { position: absolute; z-index: 4; border: 0; padding: 0; cursor: pointer; color: #fff; background: none; }
+.reel__play { inset: calc(110 * var(--k)) calc(11 * var(--k)) calc(90 * var(--k)); }
+.reel__play::after { /* big play icon when paused */
+  content: ""; position: absolute; left: 50%; top: 50%; width: calc(70 * var(--k)); height: calc(70 * var(--k));
+  transform: translate(-50%, -50%); border-radius: 50%; background: rgba(0,0,0,0.45) no-repeat center / 45%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4l13 8-13 8z' fill='white'/%3E%3C/svg%3E");
+  opacity: 0; transition: opacity 0.2s ease; }
+.reel.is-paused .reel__play::after { opacity: 1; }
+.reel__snd { right: calc(26 * var(--k)); bottom: calc(30 * var(--k)); width: calc(38 * var(--k)); height: calc(38 * var(--k));
+  border-radius: 50%; background: rgba(0,0,0,0.5) no-repeat center / 55% !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4z' fill='white'/%3E%3Cline x1='23' y1='9' x2='17' y2='15'/%3E%3Cline x1='17' y1='9' x2='23' y2='15'/%3E%3C/svg%3E") !important; }
+.reel.is-sound .reel__snd { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5L6 9H2v6h4l5 4z' fill='white'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/%3E%3C/svg%3E") !important; }
