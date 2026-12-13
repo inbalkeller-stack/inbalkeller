@@ -81,7 +81,7 @@
   var DEST = {   // [black row, black label, grey row, grey label]
     'index.html': [271, 'Projects', null], 'about.html': [199, 'About', null], 'playground.html': [230, 'Playground', null],
     'neighborhology.html': [271, 'Projects', 313, 'illustrated infographics'], 'kabai.html': [271, 'Projects', 348, 'unity game'],
-    'missp.html': [271, 'Projects', 383, 'motion tittles'], 'dia.html': [271, 'Projects', 418, 'UXUI'], 'crave.html': [271, 'Projects', 453, 'Branding']
+    'missp.html': [271, 'Projects', 383, 'motion titles'], 'dia.html': [271, 'Projects', 418, 'UXUI'], 'crave.html': [271, 'Projects', 453, 'Branding']
   };
   var myA = rowOf(active), myC = rowOf(current);
   var EASE = 'cubic-bezier(0.65, 0, 0.35, 1)', DUR = 0.45;
