@@ -21,6 +21,7 @@
   .nd { display: none !important; }
 }
 @media (min-width: 900px) {
+  .nm-back--solo { display: none !important; }
   body > *:not(.nd):not(script) { display: none !important; }
   html, body { background: #fffff9 !important; color: #000; }   /* no black anywhere: the page colour fills any extra space */
   body { overflow-x: hidden; }
@@ -346,7 +347,26 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-bar.is-on { background: #ffec72; font-weight: 300; animation: nmIn 0.45s cubic-bezier(0.65, 0, 0.35, 1) both; }
   .nm-line { border-bottom: 0.5px solid #000; }
   @keyframes nmIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  .nm-bar.is-leaving { background: #ffec72; transition: clip-path 0.4s cubic-bezier(0.65, 0, 0.35, 1); clip-path: inset(0 0 0 0); }
+  .nm-bar { isolation: isolate; }
+  .nm-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #ffec72;
+                    clip-path: inset(0 100% 0 0); transition: clip-path 0.3s cubic-bezier(0.65, 0, 0.35, 1); }
+  .nm-bar.is-press::before { clip-path: inset(0 0 0 0); }
+  .nm-bar.is-press { font-weight: 300; }
+  .nm-bar.is-moving { transition: top 0.38s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.25s ease; }
+  .nm-bar.is-off { background: transparent; font-weight: 500; animation: none; }
+  .nm-back { position: absolute; left: calc(8 * var(--m)); top: calc(2 * var(--m)); z-index: 30; font-family: "Rubik", sans-serif;
+             font-size: calc(26 * var(--m)); line-height: 1; padding: calc(4 * var(--m)) calc(6 * var(--m)); color: #000; text-decoration: none;
+             -webkit-tap-highlight-color: transparent; }
+  .nm-back--solo { position: fixed; z-index: 200; left: 6px; top: calc(env(safe-area-inset-top, 0px) + var(--mobile-bar-h, 56px) / 2);
+                   transform: translateY(-58%); font-size: 26px; padding: 4px 8px 6px; --m: 1px; }
+  body:has(.nm-back--solo) .mobile-bar__name { margin-left: 30px; }
+  .nm-pg { z-index: 1; }
+  .nm-menu { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .nm-menu > * { pointer-events: auto; }
+  .nm-pg img.m { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .nm-pg img.m.is-held { cursor: grabbing; transition: opacity 0.35s ease, transform 0.2s ease; transform: scale(1.04);
+                         box-shadow: 0 calc(10 * var(--m)) calc(24 * var(--m)) rgba(0,0,0,0.22); }
+  .nm-pg img.m:not(.is-on) { pointer-events: none; }
   .nm-cycle img.m { opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; transform: scale(0.97); object-fit: cover; }
   .nm-cycle img.m.is-on { opacity: 1; transform: scale(1); }
   .nm-pg { position: absolute; inset: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
