@@ -275,3 +275,7 @@ a.nd-bar:hover { opacity: 0.85; }
   transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .nd-top:hover .nd-top__t, .nd-top:focus-visible .nd-top__t { opacity: 1; transform: none; }
+
+/* Crave page: its own cream background (Figma) */
+.nd-page.crave { background: #fdfbec; }
+@media (min-width: 900px) { html:has(.nd-page.crave), body:has(.nd-page.crave), .nd:has(.nd-page.crave) { background: #fdfbec !important; } }
