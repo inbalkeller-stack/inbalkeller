@@ -340,7 +340,7 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-sub  { font-weight: 300; font-size: calc(16 * var(--m)); line-height: calc(21 * var(--m)); }
   .nm-text { font-weight: 300; font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m)); }
   .nm-text p { margin: 0; }
-  .nm-hint { font-weight: 500; font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m)); color: #d0bdbd; text-align: center; white-space: nowrap; }
+  .nm-hint { font-weight: 300; font-size: calc(16 * var(--m)); line-height: calc(25 * var(--m)); color: #d0bdbd; text-align: left; white-space: nowrap; }
   .nm-bar { position: absolute; left: calc((393 * var(--m) - 100vw) / 2); width: 100vw; top: calc(var(--y) * var(--m)); height: calc(58 * var(--m)); box-sizing: border-box; display: flex; align-items: center;
             padding: 0 0 0 calc((100vw - 393 * var(--m)) / 2 + 44 * var(--m)); font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m));
             font-weight: 500; color: #000; text-decoration: none; -webkit-tap-highlight-color: transparent; }

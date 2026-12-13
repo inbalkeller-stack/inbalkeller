@@ -52,7 +52,7 @@
     }, t);
     if (!c.classList.contains('nm-pg')) return;
     var hint = nm.querySelector('.nm-hint'), dragged = false;
-    function toggle() { paused = !paused; if (hint) hint.textContent = paused ? '*Touch screen to play*' : '*Touch screen to pause*'; }
+    function toggle() { paused = !paused; if (hint) hint.textContent = paused ? 'Touch to play, drag everywhere.' : 'Touch to pause, drag everywhere.'; }
     c.addEventListener('click', function () { if (dragged) { dragged = false; return; } toggle(); });
     c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
 
