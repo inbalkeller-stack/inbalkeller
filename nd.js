@@ -123,6 +123,42 @@
       setTimeout(function () { window.location.href = a.href; }, DUR * 1000 + 60);
     }
   });
+
+  /* coming back with the Back button: the browser shows the old page exactly as it was left
+     (bars wiped away, ghost bars) — put the menu back so it never looks stuck */
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    side.querySelectorAll('.nd-ghost').forEach(function (g) { g.remove(); });
+    [active, current].forEach(function (el) { if (el) { el.style.transition = 'none'; el.style.clipPath = ''; } });
+  });
+  /* start loading the next page as soon as a finger/mouse goes down, so it opens without a wait */
+  var pre = {};
+  nd.addEventListener('pointerdown', function (e) {
+    var a = e.target.closest('a[href]'); if (!a || pre[a.href]) return; pre[a.href] = 1;
+    var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
+  });
+  /* same 1px stroke everywhere: put every framed box on whole screen pixels. Boxes are 1px wider/taller
+     than their spot, so when two frames touch, their lines land on the same pixel instead of doubling. */
+  function snapStrokes(list) {
+    list = Array.prototype.slice.call(list);
+    function run() {
+      list.forEach(function (el) { el.style.left = el.style.top = el.style.width = el.style.height = ''; });
+      var m = list.map(function (el) {
+        var r = el.getBoundingClientRect(), p = el.offsetParent ? el.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
+        return [el, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), p, el.offsetParent];
+      });
+      m.forEach(function (o) {
+        var el = o[0], p = o[5], cs = o[6] ? getComputedStyle(o[6]) : null;
+        var bl = cs ? parseFloat(cs.borderLeftWidth) || 0 : 0, bt = cs ? parseFloat(cs.borderTopWidth) || 0 : 0;
+        el.style.left = (o[1] - p.left - bl) + 'px'; el.style.top = (o[2] - p.top - bt) + 'px';
+        el.style.width = (o[3] - o[1] + 1) + 'px'; el.style.height = (o[4] - o[2] + 1) + 'px';
+      });
+    }
+    if (!list.length) return;
+    run(); var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 120); });
+    addEventListener('load', run);
+  }
+  if (matchMedia('(min-width: 900px)').matches) snapStrokes(nd.querySelectorAll('.tile2, .sbf'));
   function enterFromLeft(el, delay) {
     el.style.transition = 'none';
     el.style.clipPath = 'inset(0 100% 0 0)';
