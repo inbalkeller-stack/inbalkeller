@@ -107,6 +107,11 @@
     t.addEventListener('pointercancel', off); t.addEventListener('pointerleave', off);
     t.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
+  /* project page: X slides on to the illustrations, ↑ goes back to the top */
+  var x = nm.querySelector('.nm-x'), up = nm.querySelector('.nm-up'), ill = document.getElementById('nm-illus');
+  if (x && ill) x.addEventListener('click', function () { scrollTo({ top: ill.getBoundingClientRect().top + scrollY - 20, behavior: reduce ? 'auto' : 'smooth' }); });
+  if (up) up.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
   /* menu: pressing a bar fills it yellow; letting go slides the bars so the chosen one is on top, then the page opens */
   var ORDER = ['index.html', 'playground.html', 'about.html'], going = false;
   var bars = Array.prototype.slice.call(nm.querySelectorAll('.nm-bar'));
@@ -126,9 +131,8 @@
       e.preventDefault(); going = true;
       a.classList.add('is-press');
       var to = hrefOf(a);
-      var order = [a].concat(ORDER.filter(function (h) { return h !== to; }).map(function (h) {
-        return bars.filter(function (b) { return hrefOf(b) === h; })[0];
-      }));
+      var rank = function (b) { var i = ORDER.indexOf(hrefOf(b)); return i < 0 ? 0 : i; };   // a project page counts as Projects
+      var order = [a].concat(bars.filter(function (b) { return b !== a; }).sort(function (p, q) { return rank(p) - rank(q); }));
       var y0 = Math.min.apply(null, bars.map(function (b) { return parseFloat(b.style.getPropertyValue('--y')); }));
       setTimeout(function () {
         order.forEach(function (b, i) {

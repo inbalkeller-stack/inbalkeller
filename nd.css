@@ -383,3 +383,16 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-pg img.m { box-shadow: 0 calc(4 * var(--m)) calc(12 * var(--m)) rgba(0,0,0,0.12); }
   .nm-pg.is-paused + * , .nm-pg.is-paused { }
 }
+/* phone: scrolling project page (Illustrated infographics, Dec 14) */
+@media (max-width: 899px) {
+  html:has(.nm--scroll), body:has(.nm--scroll) { overflow-x: hidden !important; overflow-y: auto !important; height: auto; }
+  .nm.nm--scroll { position: relative; inset: auto; overflow: hidden; --m: calc(100vw / 393); height: calc(var(--ph) * var(--m)); }
+  .nm--scroll .nm-page { left: 0; top: 0; width: 100%; height: 100%; }
+  .nm--scroll .nm-back--big { position: fixed; left: calc(18 * var(--m)); top: calc(30 * var(--m)); font-size: calc(53 * var(--m)); font-weight: 500; padding: 0; line-height: 1; z-index: 40; }
+  .nm-h { background: #d9d9d9; font-weight: 300; font-size: calc(20 * var(--m)); line-height: calc(25 * var(--m)); padding-left: calc(21 * var(--m)); box-sizing: border-box; white-space: nowrap; }
+  .nm-v { font-weight: 500; font-size: calc(16 * var(--m)); line-height: calc(32 * var(--m)); }
+  .nm-v--long { line-height: calc(20 * var(--m)); }
+  .nm-x, .nm-up { background: none; border: 0; padding: 0; color: #000; font-family: "Rubik", sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .nm-x { font-weight: 300; font-size: calc(20 * var(--m)); line-height: calc(32 * var(--m)); }
+  .nm-up { font-weight: 500; font-size: calc(53 * var(--m)); line-height: 1; }
+}
