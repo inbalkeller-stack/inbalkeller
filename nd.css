@@ -351,7 +351,7 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-text { font-weight: 300; font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m)); }
   .nm-text p { margin: 0; }
   .nm-hint { font-weight: 300; font-size: calc(16 * var(--m)); line-height: calc(25 * var(--m)); color: #d0bdbd; text-align: left; white-space: nowrap; }
-  .nm-bar { position: absolute; left: calc((393 * var(--m) - 100vw) / 2); width: 100vw; top: calc(var(--y) * var(--m)); height: calc(58 * var(--m)); box-sizing: border-box; display: flex; align-items: center;
+  .nm-bar { position: absolute; left: calc((393 * var(--m) - 100vw) / 2); width: 100vw; top: calc(var(--y) * var(--m)); height: calc(50 * var(--m)); box-sizing: border-box; display: flex; align-items: center;
             padding: 0 0 0 calc((100vw - 393 * var(--m)) / 2 + 44 * var(--m)); font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m));
             font-weight: 500; color: #000; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .nm-bar.is-on { background: #ffec72; font-weight: 300; animation: nmIn 0.45s cubic-bezier(0.65, 0, 0.35, 1) both; }

@@ -134,7 +134,7 @@
         order.forEach(function (b, i) {
           if (!b) return;
           b.classList.add('is-moving');
-          b.style.setProperty('--y', y0 + i * 58);
+          b.style.setProperty('--y', y0 + i * 50);
           b.classList.toggle('nm-line', i < 2);
           if (b !== a) { b.classList.remove('is-on'); b.classList.add('is-off'); }
         });
