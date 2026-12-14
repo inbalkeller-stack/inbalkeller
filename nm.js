@@ -110,11 +110,12 @@
   /* project page: the tab closes (X) and opens (v) the project info; ↑ goes back to the top */
   var tab = nm.querySelector('.nm-tab'), up = nm.querySelector('.nm-up');
   if (tab) tab.addEventListener('click', function () {
-    var closed = nm.classList.toggle('is-closed');
-    tab.firstChild.textContent = closed ? 'v' : 'X';
-    tab.setAttribute('aria-expanded', closed ? 'false' : 'true');
-    tab.setAttribute('aria-label', closed ? 'Show the project info' : 'Hide the project info');
+    var open = nm.classList.toggle('is-open');
+    tab.firstChild.textContent = open ? 'X' : '?';
+    tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tab.setAttribute('aria-label', open ? 'Hide the project info' : 'Show the project info');
   });
+  if (up) { var showUp = function () { up.classList.toggle('is-on', scrollY > innerHeight * 0.8); }; addEventListener('scroll', showUp, { passive: true }); showUp(); }
   if (up) up.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* menu: pressing a bar fills it yellow; letting go slides the bars so the chosen one is on top, then the page opens */

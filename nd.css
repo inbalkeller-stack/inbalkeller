@@ -425,3 +425,23 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm--info .nm-panel-in { top: calc(-684 * var(--m)); }
   .nm--info .nm-bar:not(.is-on) { background: #fff; }
 }
+/* Dec 14 (build 43): infographics — info closed by default, "?" opens it (everything slides down), "X" closes;
+   the menu is part of the page (scrolls away with it), ↑ appears after the first screen */
+@media (max-width: 899px) {
+  .nm--info { --shift: 0; }
+  .nm--info.is-open { --shift: var(--sh); }
+  .nm--info, .nm--info.is-closed { height: calc((var(--ph) + var(--shift)) * var(--m)); }
+  .nm--info .nm-flow { transform: translateY(calc(var(--shift) * var(--m))); }
+  .nm--info .nm-info { height: auto; opacity: 0; pointer-events: none; }
+  .nm--info .nm-info::after { content: none; }
+  .nm--info.is-open .nm-info { opacity: 1; pointer-events: auto; }
+  .nm--info .nm-info::before { content: ""; position: absolute; left: calc(18 * var(--m)); top: calc(90 * var(--m)); width: calc(394 * var(--m)); height: calc(304 * var(--m)); background: #fff; z-index: -1; }
+  .nm--info .nm-h { padding-left: calc(43 * var(--m)); }
+  .nm--info .nm-tab, .nm--info.is-closed .nm-tab { left: calc(302 * var(--m)); top: calc(38 * var(--m)); width: calc(51 * var(--m)); height: calc(52 * var(--m));
+                    border: 0; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .nm--info .nm-menu { z-index: 6; }
+  .nm--info .nm-bar:not(.is-on) { background: #fff; }
+  .nm--info .nm-up { position: fixed; right: calc(14 * var(--m)); bottom: calc(14 * var(--m)); left: auto; top: auto; z-index: 40; width: auto; height: auto;
+                     opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .nm--info .nm-up.is-on { opacity: 1; pointer-events: auto; }
+}
