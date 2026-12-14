@@ -396,3 +396,10 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-x { font-weight: 300; font-size: calc(20 * var(--m)); line-height: calc(32 * var(--m)); }
   .nm-up { font-weight: 500; font-size: calc(53 * var(--m)); line-height: 1; }
 }
+@media (max-width: 899px) {   /* infographics: info + menu stay at the bottom while the page scrolls, until X */
+  .nm-panel { position: fixed; left: 0; bottom: 0; width: 100%; height: calc(456 * var(--m)); background: #fff; z-index: 30; overflow: hidden;
+              transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1); }
+  .nm-panel.is-closed { transform: translateY(100%); }
+  .nm-panel-in { position: absolute; left: 0; top: calc(-396 * var(--m)); width: 100%; height: calc(852 * var(--m)); }
+  .nm-panel .nm-menu { pointer-events: none; }
+}

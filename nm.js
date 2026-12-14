@@ -109,7 +109,7 @@
   });
   /* project page: X slides on to the illustrations, ↑ goes back to the top */
   var x = nm.querySelector('.nm-x'), up = nm.querySelector('.nm-up'), ill = document.getElementById('nm-illus');
-  if (x && ill) x.addEventListener('click', function () { scrollTo({ top: ill.getBoundingClientRect().top + scrollY - 20, behavior: reduce ? 'auto' : 'smooth' }); });
+  if (x) x.addEventListener('click', function () { var p = x.closest('.nm-panel'); if (p) p.classList.add('is-closed'); });
   if (up) up.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* menu: pressing a bar fills it yellow; letting go slides the bars so the chosen one is on top, then the page opens */
