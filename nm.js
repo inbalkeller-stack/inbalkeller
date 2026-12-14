@@ -107,9 +107,14 @@
     t.addEventListener('pointercancel', off); t.addEventListener('pointerleave', off);
     t.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   });
-  /* project page: X slides on to the illustrations, ↑ goes back to the top */
-  var x = nm.querySelector('.nm-x'), up = nm.querySelector('.nm-up'), ill = document.getElementById('nm-illus');
-  if (x) x.addEventListener('click', function () { var p = x.closest('.nm-panel'); if (p) p.classList.add('is-closed'); });
+  /* project page: the tab closes (X) and opens (v) the project info; ↑ goes back to the top */
+  var tab = nm.querySelector('.nm-tab'), up = nm.querySelector('.nm-up');
+  if (tab) tab.addEventListener('click', function () {
+    var closed = nm.classList.toggle('is-closed');
+    tab.firstChild.textContent = closed ? 'v' : 'X';
+    tab.setAttribute('aria-expanded', closed ? 'false' : 'true');
+    tab.setAttribute('aria-label', closed ? 'Show the project info' : 'Hide the project info');
+  });
   if (up) up.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
   /* menu: pressing a bar fills it yellow; letting go slides the bars so the chosen one is on top, then the page opens */
