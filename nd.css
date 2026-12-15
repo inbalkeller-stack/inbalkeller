@@ -458,3 +458,19 @@ a.nd-bar:hover { opacity: 0.85; }
 @media (max-width: 899px) {
   .nm-bar { height: calc(60 * var(--m)); }
 }
+
+/* Dec 15 (build 47): menu stuck to the bottom of the screen everywhere; home tiles reach both screen edges */
+@media (max-width: 899px) {
+  .nm-page { top: round(calc(100dvh - 852 * var(--m)), 1px); }
+  .nm--scroll .nm-page { top: 0; }
+  .nm .nm-menu { position: fixed; left: 0; right: 0; bottom: 0; top: auto; inset: auto 0 0 0; height: calc(180 * var(--m)); z-index: 20; pointer-events: none; }
+  .nm .nm-menu > * { pointer-events: auto; }
+  .nm .nm-bar { top: calc((var(--y) - 672) * var(--m)); left: 0; width: 100vw; padding-left: calc((100vw - 393 * var(--m)) / 2 + 44 * var(--m)); }
+  .nm .nm-bar:not(.is-on) { background: #fff; }
+  .nm--scroll { padding-bottom: calc(180 * var(--m)); }
+  .nm .nm-tile { left: calc(var(--x) * 100vw / 393 - (100vw - 393 * var(--m)) / 2); width: calc(var(--w) * 100vw / 393); }
+}
+@media (max-width: 899px) {
+  .nm .m.nm-tile[style] { left: calc(var(--x) * 100vw / 393 - (100vw - 393 * var(--m)) / 2); width: calc(var(--w) * 100vw / 393); }
+  .nm--info .nm-up { bottom: calc(194 * var(--m)); }
+}

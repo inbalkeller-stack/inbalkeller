@@ -44,7 +44,7 @@
     (function walk(n) { n.childNodes.forEach(function (c) {
       if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push({ n: c, txt: c.nodeValue }); else if (c.nodeType === 1) walk(c); }); })(el);
     if (!nodes.length) return;
-    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), dur = Math.min(1400, 350 + total * 6), start = null;
+    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), dur = Math.min(3200, 1100 + total * 18), start = null;
     function rnd() { return GL[(Math.random() * GL.length) | 0]; }
     nodes.forEach(function (o) { o.n.nodeValue = o.txt.replace(/\S/g, rnd); });
     function frame(ts) {
@@ -55,7 +55,7 @@
     }
     requestAnimationFrame(frame);
   }
-  if (!reduce) nm.querySelectorAll('.nm-logo, .nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 100 + i * 90); });
+  if (!reduce) nm.querySelectorAll('.nm-logo, .nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 200 + i * 220); });
   nm.querySelectorAll('video[data-src]').forEach(function (v) {
     v.src = v.getAttribute('data-src'); v.muted = true;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
