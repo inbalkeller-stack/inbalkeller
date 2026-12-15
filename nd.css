@@ -445,3 +445,10 @@ a.nd-bar:hover { opacity: 0.85; }
                      opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
   .nm--info .nm-up.is-on { opacity: 1; pointer-events: auto; }
 }
+/* Dec 15 (build 44): infographics — full-width pictures, characters strip at the top (closed only), photos move a bit more than the rest */
+@media (max-width: 899px) {
+  .nm--info.is-open .nm-flow--photos { transform: translateY(calc(var(--sh2) * var(--m))); }
+  .nm--info .nm-flow--photos { z-index: 1; }
+  .nm--info .nm-people { transition: opacity 0.3s ease; }
+  .nm--info.is-open .nm-people { opacity: 0; pointer-events: none; }
+}
