@@ -474,3 +474,40 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm .m.nm-tile[style] { left: calc(var(--x) * 100vw / 393 - (100vw - 393 * var(--m)) / 2); width: calc(var(--w) * 100vw / 393); }
   .nm--info .nm-up { bottom: calc(194 * var(--m)); }
 }
+/* Dec 15 (build 48): phone project pages in the new language (Unity game, Motion titles, UX|UI, Branding) */
+@media (max-width: 899px) {
+  .nm.nm-p { position: relative; inset: auto; height: auto; overflow: visible; --m: calc(100vw / 393); padding: calc(112 * var(--m)) 0 calc(200 * var(--m)); }
+  .nm-p .nm-tab--p { position: fixed; left: auto; right: calc(40 * var(--m)); top: calc(38 * var(--m)); width: calc(51 * var(--m)); height: calc(52 * var(--m));
+                     z-index: 40; border: 0; background: #fff; display: flex; align-items: center; justify-content: center;
+                     font-family: "Rubik", sans-serif; font-weight: 300; font-size: calc(20 * var(--m)); color: #000; cursor: pointer; padding: 0; }
+  .nm-p .nm-back { z-index: 40; }
+  .nm-pdesc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.65, 0, 0.35, 1); }
+  .nm-p.is-open .nm-pdesc { grid-template-rows: 1fr; }
+  .nm-pdesc__in { overflow: hidden; }
+  .nm-p .nm-h { display: inline-block; position: static; background: #d9d9d9; font-weight: 300; font-size: calc(20 * var(--m)); line-height: calc(25 * var(--m));
+                padding: 0 calc(10 * var(--m)) 0 calc(39 * var(--m)); margin-left: calc(-4 * var(--m)); }
+  .nm-p .nm-v { position: static; margin: calc(6 * var(--m)) calc(30 * var(--m)) calc(22 * var(--m)) calc(39 * var(--m));
+                font-weight: 500; font-size: calc(16 * var(--m)); line-height: calc(20 * var(--m)); }
+  .nm-pbody { display: flex; flex-direction: column; gap: calc(14 * var(--m)); padding-top: calc(14 * var(--m)); }
+  .nm-f { display: block; width: 100%; height: auto; }
+  .nm-cap, .nm-lab { margin: calc(4 * var(--m)) calc(30 * var(--m)) 0 calc(39 * var(--m)); font-family: "Rubik", sans-serif; font-weight: 500;
+                     font-size: calc(16 * var(--m)); line-height: calc(20 * var(--m)); }
+  .nm-lab { font-weight: 300; font-size: calc(20 * var(--m)); }
+  .nm-fbx { display: grid; grid-template-columns: 1fr 1fr; }
+  .nm-fbx figure { margin: 0; }
+  .nm-fbx model-viewer { width: 100%; height: calc(220 * var(--m)); --poster-color: transparent; }
+  .nm-cv { position: relative; width: 100%; height: calc(var(--ch) * 100vw / var(--cw)); overflow: hidden; }
+  .nm-cv__in { position: absolute; left: 0; top: 0; --k: calc(100vw / var(--cw));
+               transform: translate(calc(var(--x0) * -1 * var(--k)), calc(var(--y0) * -1 * var(--k))); }
+  .nm-p .nm-up { position: fixed; right: calc(14 * var(--m)); bottom: calc(194 * var(--m)); z-index: 40; background: none; border: 0; padding: 0;
+                 font-family: "Rubik", sans-serif; font-weight: 500; font-size: calc(53 * var(--m)); line-height: 1; color: #000;
+                 opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+  .nm-p .nm-up.is-on { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 899px) {
+  .nm-cv__in { width: calc((var(--x0) + var(--cw)) * var(--k)); height: calc((var(--y0) + var(--ch)) * var(--k)); }
+  .nm-cv__in img, .nm-cv__in video { max-width: none; }
+  html:has(.nm-p), body:has(.nm-p) { background: #fff !important; }
+  .nm-p, .nm-p p, .nm-p span, .nm-p a, .nm-p button { font-family: "Rubik", sans-serif !important; color: #000; letter-spacing: 0; text-transform: none; }
+  .nm-p .reel__user, .nm-p .reel button { color: #fff; }
+}

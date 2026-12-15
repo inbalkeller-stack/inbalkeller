@@ -18,8 +18,8 @@
   <meta name="twitter:image:alt" content="Inbal Keller portfolio home page">
   <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=78">
-  <link rel="stylesheet" href="nd.css?v=47">
-                                                                                                            <script>
+  <link rel="stylesheet" href="nd.css?v=48">
+                                                                                                                <script>
     /* a page that animated its own nav before leaving asks the next page to appear without a second transition */
     window.addEventListener('pagereveal', function (e) {
       try { if (sessionStorage.getItem('vtSkip')) { sessionStorage.removeItem('vtSkip'); if (e.viewTransition) e.viewTransition.skipTransition(); } } catch (x) {}
@@ -53,13 +53,13 @@
       <div class="nd-hbar" style="left:calc(1085 * var(--k)); width:calc(473 * var(--k))"></div>
       <p class="a f-l20" style="--x:1085; --y:59">What I Did</p>
       <p class="a f-t16 nd-scr" style="--x:1085; --y:98; --w:501">Miss Peregrine’s Home for Peculiar Children, by Ransom Riggs, featuring time travel &amp; the escapism children create to survive.</p>
-      <video class="a" style="--x:386; --y:210; --w:1282; --h:721" data-src="web-videos/missp.mp4" poster="images/nd/missp-video-poster.jpg?v=47" muted loop playsinline controls aria-label="Miss Peregrine title sequence"></video>
+      <video class="a" style="--x:386; --y:210; --w:1282; --h:721" data-src="web-videos/missp.mp4" poster="images/nd/missp-video-poster.jpg?v=48" muted loop playsinline controls aria-label="Miss Peregrine title sequence"></video>
       <p class="a f-m16" style="--x:386; --y:957; --w:307">The lettering is made from a poster from the Warsaw Ghetto (Yad Vashem archive).</p>
-      <img class="a" style="--x:384; --y:1028; --w:516; --h:311" src="images/nd/missp-poster.jpg?v=47" alt="Poster from the ghetto with the original lettering" loading="lazy">
+      <img class="a" style="--x:384; --y:1028; --w:516; --h:311" src="images/nd/missp-poster.jpg?v=48" alt="Poster from the ghetto with the original lettering" loading="lazy">
       <p class="a f-m16" style="--x:971; --y:1103; --w:465">Some of the images were taken from the book; others were created with Gemini AI.</p>
-      <img class="a" style="--x:964; --y:1183; --w:685; --h:341" src="images/nd/missp-book.jpg?v=47" alt="Pictures from the book" loading="lazy">
+      <img class="a" style="--x:964; --y:1183; --w:685; --h:341" src="images/nd/missp-book.jpg?v=48" alt="Pictures from the book" loading="lazy">
       <p class="a f-m16" style="--x:389; --y:1625; --w:465">Storyboard</p>
-      <img class="a" style="--x:384; --y:1674; --w:1284; --h:814" src="images/nd/missp-storyboard.jpg?v=47" alt="Storyboard frames" loading="lazy">
+      <img class="a" style="--x:384; --y:1674; --w:1284; --h:814" src="images/nd/missp-storyboard.jpg?v=48" alt="Storyboard frames" loading="lazy">
       <span class="a sbf" style="--x:384; --y:1674; --w:290; --h:163" aria-hidden="true"></span>
       <span class="a sbf" style="--x:715; --y:1674; --w:291; --h:163" aria-hidden="true"></span>
       <span class="a sbf" style="--x:1049; --y:1674; --w:288; --h:163" aria-hidden="true"></span>
@@ -145,10 +145,30 @@
 </div>
 
 <script src="script.js?v=30"></script>
-<!-- NM:START (phone back arrow) -->
-<a class="nm-back nm-back--solo" href="index.html" aria-label="Back">←</a>
-<script src="nm.js?v=47" defer></script>
+<script src="nd.js?v=48"></script>
+<!-- NM:START (new phone design, project page) -->
+<div class="nm nm--scroll nm-p is-open">
+<a class="nm-back" href="index.html" aria-label="Back">←</a>
+<button class="nm-tab nm-tab--p" type="button" aria-expanded="true" aria-label="Hide the project info"><span>X</span></button>
+<div class="nm-pdesc" id="nm-pdesc"><div class="nm-pdesc__in"><span class="nm-h">The Brief</span><p class="nm-v">Create a title sequence for a book</p><span class="nm-h">What I Did</span><p class="nm-v">Miss Peregrine’s Home for Peculiar Children, by Ransom Riggs, featuring time travel &amp; the escapism children create to&nbsp;survive.</p><span class="nm-h">Tell me fast!</span><p class="nm-v">A title sequence about escapism &amp;&nbsp;mystery</p></div></div>
+<div class="nm-pbody">
+<video class="nm-f" data-src="web-videos/missp.mp4" poster="images/nd/missp-video-poster.jpg?v=48" muted loop playsinline controls aria-label="Miss Peregrine title sequence"></video>
+<p class="nm-cap">The lettering is made from a poster from the Warsaw Ghetto (Yad Vashem&nbsp;archive).</p>
+<img class="nm-f" src="images/nd/missp-poster.jpg?v=48" alt="Poster from the ghetto with the original lettering" loading="lazy">
+<p class="nm-cap">Some of the images were taken from the book; others were created with Gemini&nbsp;AI.</p>
+<img class="nm-f" src="images/nd/missp-book.jpg?v=48" alt="Pictures from the book" loading="lazy">
+<p class="nm-lab">Storyboard</p>
+<div class="nm-cv" style="--cw:1284; --ch:815"><div class="nm-cv__in" style="--x0:384; --y0:1674"><img class="a" style="--x:384; --y:1674; --w:1284; --h:814" src="images/nd/missp-storyboard.jpg?v=48" alt="Storyboard frames" loading="lazy"><span class="a sbf" style="--x:384; --y:1674; --w:290; --h:163" aria-hidden="true"></span><span class="a sbf" style="--x:715; --y:1674; --w:291; --h:163" aria-hidden="true"></span><span class="a sbf" style="--x:1049; --y:1674; --w:288; --h:163" aria-hidden="true"></span><span class="a sbf" style="--x:1379; --y:1674; --w:289; --h:163" aria-hidden="true"></span><span class="a sbf" style="--x:384; --y:1877; --w:296; --h:167" aria-hidden="true"></span><span class="a sbf" style="--x:715; --y:1877; --w:291; --h:163" aria-hidden="true"></span><span class="a sbf" style="--x:1046; --y:1877; --w:291; --h:165" aria-hidden="true"></span><span class="a sbf" style="--x:1378; --y:1878; --w:290; --h:162" aria-hidden="true"></span><span class="a sbf" style="--x:384; --y:2081; --w:290; --h:163" aria-hidden="true"></span><span class="a sbf" style="--x:716; --y:2081; --w:289; --h:166" aria-hidden="true"></span><span class="a sbf" style="--x:1046; --y:2081; --w:291; --h:163" aria-hidden="true"></span><span class="a sbf" style="--x:1378; --y:2081; --w:290; --h:165" aria-hidden="true"></span><span class="a sbf" style="--x:384; --y:2284; --w:290; --h:165" aria-hidden="true"></span><span class="a sbf" style="--x:715; --y:2284; --w:291; --h:164" aria-hidden="true"></span><span class="a sbf" style="--x:1046; --y:2284; --w:300; --h:169" aria-hidden="true"></span><span class="a sbf" style="--x:1378; --y:2284; --w:290; --h:164" aria-hidden="true"></span></div></div>
+<p class="nm-cap">** Sound: Polo &amp; Pan, “Riboulitta.”<br>** Typo: Simpler Mono &amp; David Libre by&nbsp;Hagilda.</p>
+</div>
+<nav class="nm-menu" aria-label="Main menu">
+<span class="nm-bar is-on nm-line" style="--y:672" data-href="missp.html" aria-current="page">Projects – Motion titles</span>
+<a class="nm-bar nm-line" style="--y:732" href="playground.html">Playground</a>
+<a class="nm-bar" style="--y:792" href="about.html">About</a>
+</nav>
+<button class="nm-up" type="button" aria-label="Back to top">&#8593;</button>
+</div>
+<script src="nm.js?v=48" defer></script>
 <!-- NM:END -->
-<script src="nd.js?v=47"></script>
 </body>
 </html>

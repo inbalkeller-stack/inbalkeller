@@ -55,7 +55,7 @@
     }
     requestAnimationFrame(frame);
   }
-  if (!reduce) nm.querySelectorAll('.nm-logo, .nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 200 + i * 220); });
+  if (!reduce) nm.querySelectorAll('.nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 200 + i * 220); });
   nm.querySelectorAll('video[data-src]').forEach(function (v) {
     v.src = v.getAttribute('data-src'); v.muted = true;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
@@ -129,15 +129,38 @@
   });
   /* project page: the tab closes (X) and opens (v) the project info; ↑ goes back to the top */
   var tab = nm.querySelector('.nm-tab'), up = nm.querySelector('.nm-up');
-  if (tab) tab.addEventListener('click', function () {
-    var open = nm.classList.toggle('is-open');
-    tab.firstChild.textContent = open ? 'X' : '?';
-    tab.setAttribute('aria-expanded', open ? 'true' : 'false');
-    tab.setAttribute('aria-label', open ? 'Hide the project info' : 'Show the project info');
-  });
+  if (nm.classList.contains('nm--info')) nm.classList.add('is-open');   /* a project opens on its description */
+  if (tab) {
+    var setTab = function (open) {
+      tab.firstChild.textContent = open ? 'X' : '?';
+      tab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      tab.setAttribute('aria-label', open ? 'Hide the project info' : 'Show the project info');
+    };
+    setTab(nm.classList.contains('is-open'));
+    tab.addEventListener('click', function () {
+      var open = nm.classList.toggle('is-open'); setTab(open);
+      if (open && !reduce) nm.querySelectorAll('.nm-h, .nm-v').forEach(function (el, i) { scramble(el, 150 + i * 200); });
+    });
+  }
   if (up) { var showUp = function () { up.classList.toggle('is-on', scrollY > innerHeight * 0.8); }; addEventListener('scroll', showUp, { passive: true }); showUp(); }
   if (up) up.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 
+
+  /* desktop pieces reused on phone project pages: avatar animations, GIFs, reels */
+  nm.querySelectorAll('.ma, .gifx').forEach(function (g) {
+    var f = g.querySelectorAll('img'), i = 0, t = (parseFloat(g.getAttribute('data-t')) || 0.4) * 1000;
+    if (g.classList.contains('ma')) t = Math.max(380, t + 300);
+    if (f.length < 2 || reduce) return;
+    setInterval(function () { f[i].classList.remove('is-on'); i = (i + 1) % f.length; f[i].classList.add('is-on'); }, t);
+  });
+  nm.querySelectorAll('.reel').forEach(function (r) {
+    var v = r.querySelector('video'), bar = r.querySelector('.reel__bar i');
+    r.querySelector('.reel__play').addEventListener('click', function () { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    r.querySelector('.reel__snd').addEventListener('click', function () { v.muted = !v.muted; r.classList.toggle('is-sound', !v.muted); if (v.paused) v.play(); });
+    v.addEventListener('play', function () { r.classList.remove('is-paused'); });
+    v.addEventListener('pause', function () { r.classList.add('is-paused'); });
+    v.addEventListener('timeupdate', function () { if (v.duration && bar) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+  });
   /* menu: pressing a bar fills it yellow; letting go slides the bars so the chosen one is on top, then the page opens */
   var ORDER = ['index.html', 'playground.html', 'about.html'], going = false;
   var bars = Array.prototype.slice.call(nm.querySelectorAll('.nm-bar'));
