@@ -452,3 +452,4 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm--info .nm-people { transition: opacity 0.3s ease; }
   .nm--info.is-open .nm-people { opacity: 0; pointer-events: none; }
 }
+@media (max-width: 899px) { .nm-sub { white-space: nowrap; } }
