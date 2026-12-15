@@ -453,3 +453,8 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm--info.is-open .nm-people { opacity: 0; pointer-events: none; }
 }
 @media (max-width: 899px) { .nm-sub { white-space: nowrap; } }
+
+/* Dec 15 (build 46): phone menu bars 60 tall at 672/732/792, touching each other and the screen bottom */
+@media (max-width: 899px) {
+  .nm-bar { height: calc(60 * var(--m)); }
+}

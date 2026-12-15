@@ -36,6 +36,26 @@
     addEventListener('load', run);
   }
 
+
+  /* text arrives as scrambled letters first, like on the computer (menu bars excluded) */
+  var GL = 'abcdefghijklmnopqrstuvwxyz^*@%&#$!?<>/=+~';
+  function scramble(el, delay) {
+    var nodes = [];
+    (function walk(n) { n.childNodes.forEach(function (c) {
+      if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push({ n: c, txt: c.nodeValue }); else if (c.nodeType === 1) walk(c); }); })(el);
+    if (!nodes.length) return;
+    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), dur = Math.min(1400, 350 + total * 6), start = null;
+    function rnd() { return GL[(Math.random() * GL.length) | 0]; }
+    nodes.forEach(function (o) { o.n.nodeValue = o.txt.replace(/\S/g, rnd); });
+    function frame(ts) {
+      if (start === null) start = ts + (delay || 0);
+      var p = Math.max(0, Math.min(1, (ts - start) / dur)), shown = Math.floor(p * total), i = 0;
+      nodes.forEach(function (o) { var out = ''; for (var j = 0; j < o.txt.length; j++, i++) { var ch = o.txt[j]; out += (i < shown || /\s/.test(ch)) ? ch : rnd(); } o.n.nodeValue = out; });
+      if (p < 1) requestAnimationFrame(frame); else nodes.forEach(function (o) { o.n.nodeValue = o.txt; });
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduce) nm.querySelectorAll('.nm-logo, .nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 100 + i * 90); });
   nm.querySelectorAll('video[data-src]').forEach(function (v) {
     v.src = v.getAttribute('data-src'); v.muted = true;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
@@ -144,7 +164,7 @@
         order.forEach(function (b, i) {
           if (!b) return;
           b.classList.add('is-moving');
-          b.style.setProperty('--y', y0 + i * 50);
+          b.style.setProperty('--y', y0 + i * 60);
           b.classList.toggle('nm-line', i < 2);
           if (b !== a) { b.classList.remove('is-on'); b.classList.add('is-off'); }
         });
