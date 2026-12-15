@@ -44,7 +44,7 @@
     (function walk(n) { n.childNodes.forEach(function (c) {
       if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push({ n: c, txt: c.nodeValue }); else if (c.nodeType === 1) walk(c); }); })(el);
     if (!nodes.length) return;
-    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), dur = Math.min(3200, 1100 + total * 18), start = null;
+    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), dur = Math.min(1800, 600 + total * 10), start = null;
     function rnd() { return GL[(Math.random() * GL.length) | 0]; }
     nodes.forEach(function (o) { o.n.nodeValue = o.txt.replace(/\S/g, rnd); });
     function frame(ts) {
@@ -55,7 +55,7 @@
     }
     requestAnimationFrame(frame);
   }
-  if (!reduce) nm.querySelectorAll('.nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 200 + i * 220); });
+  if (!reduce) nm.querySelectorAll('.nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 100 + Math.min(i * 120, 600)); });
   nm.querySelectorAll('video[data-src]').forEach(function (v) {
     v.src = v.getAttribute('data-src'); v.muted = true;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
@@ -139,7 +139,7 @@
     setTab(nm.classList.contains('is-open'));
     tab.addEventListener('click', function () {
       var open = nm.classList.toggle('is-open'); setTab(open);
-      if (open && !reduce) nm.querySelectorAll('.nm-h, .nm-v').forEach(function (el, i) { scramble(el, 150 + i * 200); });
+      if (open && !reduce) nm.querySelectorAll('.nm-h, .nm-v').forEach(function (el, i) { scramble(el, 80 + Math.min(i * 120, 600)); });
     });
   }
   if (up) { var showUp = function () { up.classList.toggle('is-on', scrollY > innerHeight * 0.8); }; addEventListener('scroll', showUp, { passive: true }); showUp(); }
@@ -187,7 +187,7 @@
         order.forEach(function (b, i) {
           if (!b) return;
           b.classList.add('is-moving');
-          b.style.setProperty('--y', y0 + i * 60);
+          b.style.setProperty('--y', y0 + i * 75);
           b.classList.toggle('nm-line', i < 2);
           if (b !== a) { b.classList.remove('is-on'); b.classList.add('is-off'); }
         });

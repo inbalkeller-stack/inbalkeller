@@ -511,3 +511,20 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-p, .nm-p p, .nm-p span, .nm-p a, .nm-p button { font-family: "Rubik", sans-serif !important; color: #000; letter-spacing: 0; text-transform: none; }
   .nm-p .reel__user, .nm-p .reel button { color: #fff; }
 }
+
+/* Dec 15 (build 49): ONE menu size everywhere — 3 bars x 75, stuck to the bottom, measured in screen width */
+@media (max-width: 899px) {
+  .nm .nm-menu { --u: calc(100vw / 393); height: calc(225 * var(--u)); }
+  .nm .nm-bar { top: calc((var(--y) - 627) * var(--u)); height: calc(75 * var(--u)); font-size: calc(18 * var(--u)); line-height: calc(25 * var(--u));
+                padding: 0 0 0 calc(44 * var(--u)); }
+  .nm.nm-p, .nm--scroll { padding-bottom: calc(240 * 100vw / 393); }
+  .nm-p .nm-up, .nm--info .nm-up { bottom: calc(240 * 100vw / 393); }
+  .nm-dt { margin: calc(18 * var(--m)) calc(21 * var(--m)) 0; font-family: "Rubik", sans-serif !important; }
+  .nm-dt--d1 { font-size: calc(40 * var(--m)); line-height: 1.1; }
+  .nm-dt--d2 { font-size: calc(26 * var(--m)); line-height: 1.15; }
+  .nm-dt--d3 { font-size: calc(20 * var(--m)); line-height: 1.25; }
+  .nm-dt--d4 { font-size: calc(16 * var(--m)); line-height: 1.35; margin-top: calc(8 * var(--m)); }
+  .nm-p p.nm-dt { color: inherit; }
+}
+@media (max-width: 899px) { .nm-p .nm-dt span { color: inherit; } }
+@media (max-width: 899px) { html:has(.nm-p.nm-dia), body:has(.nm-p.nm-dia), .nm-p.nm-dia { background: #fefff9 !important; } }
