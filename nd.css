@@ -541,3 +541,4 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm--info, .nm--info.is-closed { height: calc((var(--ph) + var(--shift) + 240) * var(--m)); }
 }
 @media (max-width: 899px) { .nm.nm--info { height: calc((var(--ph) + var(--shift) + 240) * var(--m)); } }
+@media (max-width: 899px) { .nm .nm-bar.is-on { padding-left: calc((100vw - 393 * var(--m)) / 2 * 0 + 64 * 100vw / 393); } }

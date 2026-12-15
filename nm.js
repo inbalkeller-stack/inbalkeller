@@ -169,7 +169,7 @@
     v.addEventListener('timeupdate', function () { if (v.duration && bar) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
   });
   /* menu: pressing a bar fills it yellow; letting go slides the bars so the chosen one is on top, then the page opens */
-  var ORDER = ['index.html', 'playground.html', 'about.html'], going = false;
+  var ORDER = ['index.html', 'about.html', 'playground.html'], going = false;
   var bars = Array.prototype.slice.call(nm.querySelectorAll('.nm-bar'));
   function hrefOf(b) { return (b.getAttribute('href') || b.getAttribute('data-href') || '').split(/[?#]/)[0]; }
   nm.querySelectorAll('a').forEach(function (a) {
