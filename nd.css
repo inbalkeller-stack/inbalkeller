@@ -528,3 +528,16 @@ a.nd-bar:hover { opacity: 0.85; }
 }
 @media (max-width: 899px) { .nm-p .nm-dt span { color: inherit; } }
 @media (max-width: 899px) { html:has(.nm-p.nm-dia), body:has(.nm-p.nm-dia), .nm-p.nm-dia { background: #fefff9 !important; } }
+
+/* Dec 15 (build 50) */
+@media (max-width: 899px) {
+  .nm-fbx { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .nm-fbx .nm-fbx__m { position: static !important; transform: none !important; width: auto !important; height: auto !important; margin: 0 !important;
+                       left: auto !important; top: auto !important; grid-column: auto; }
+  .nm-fbx .nm-fbx__m--main-character { grid-column: 1 / -1; }
+  .nm-fbx .nm-fbx__m--main-character model-viewer { height: calc(320 * var(--m)); }
+  .nm-fbx model-viewer { width: 100%; height: calc(240 * var(--m)); touch-action: pan-y; }
+  .nm-p.nm-missp video.nm-f { border: 1px solid #000; box-sizing: border-box; }
+  .nm--info, .nm--info.is-closed { height: calc((var(--ph) + var(--shift) + 240) * var(--m)); }
+}
+@media (max-width: 899px) { .nm.nm--info { height: calc((var(--ph) + var(--shift) + 240) * var(--m)); } }

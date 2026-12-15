@@ -40,20 +40,27 @@
   /* text arrives as scrambled letters first, like on the computer (menu bars excluded) */
   var GL = 'abcdefghijklmnopqrstuvwxyz^*@%&#$!?<>/=+~';
   function scramble(el, delay) {
+    /* calm version: the letters change together a few times a second (the same letter always gets the same
+       symbol), and the real text uncovers from left to right */
     var nodes = [];
     (function walk(n) { n.childNodes.forEach(function (c) {
       if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push({ n: c, txt: c.nodeValue }); else if (c.nodeType === 1) walk(c); }); })(el);
     if (!nodes.length) return;
-    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), dur = Math.min(1800, 600 + total * 10), start = null;
-    function rnd() { return GL[(Math.random() * GL.length) | 0]; }
-    nodes.forEach(function (o) { o.n.nodeValue = o.txt.replace(/\S/g, rnd); });
-    function frame(ts) {
-      if (start === null) start = ts + (delay || 0);
-      var p = Math.max(0, Math.min(1, (ts - start) / dur)), shown = Math.floor(p * total), i = 0;
-      nodes.forEach(function (o) { var out = ''; for (var j = 0; j < o.txt.length; j++, i++) { var ch = o.txt[j]; out += (i < shown || /\s/.test(ch)) ? ch : rnd(); } o.n.nodeValue = out; });
-      if (p < 1) requestAnimationFrame(frame); else nodes.forEach(function (o) { o.n.nodeValue = o.txt; });
+    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), TICK = 95, steps = Math.round(Math.min(1700, 700 + total * 8) / TICK), step = 0, map = {};
+    function remap() { map = {}; }
+    function sym(ch) { var k = ch.toLowerCase(); if (!map[k]) map[k] = GL[(Math.random() * GL.length) | 0]; return map[k]; }
+    function draw() {
+      var shown = Math.floor(step / steps * total), i = 0;
+      nodes.forEach(function (o) { var out = ''; for (var j = 0; j < o.txt.length; j++, i++) { var ch = o.txt[j]; out += (i < shown || /\s/.test(ch)) ? ch : sym(ch); } o.n.nodeValue = out; });
     }
-    requestAnimationFrame(frame);
+    remap(); draw();
+    setTimeout(function () {
+      var t = setInterval(function () {
+        step++; remap();
+        if (step >= steps) { clearInterval(t); nodes.forEach(function (o) { o.n.nodeValue = o.txt; }); return; }
+        draw();
+      }, TICK);
+    }, delay || 0);
   }
   if (!reduce) nm.querySelectorAll('.nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 100 + Math.min(i * 120, 600)); });
   nm.querySelectorAll('video[data-src]').forEach(function (v) {
