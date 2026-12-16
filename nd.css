@@ -548,3 +548,5 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm:not(.nm--scroll) { --u: calc(100vw / 393); --m: min(calc(100vw / 393), calc((100dvh - 225 * 100vw / 393) / 624)); }
   .nm:not(.nm--scroll) .nm-page { top: calc(100dvh - 225 * var(--u) - 624 * var(--m)); }
 }
+@media (max-width: 899px) { .nm .nm-hint { z-index: 4; pointer-events: none; } }
+@media (max-width: 899px) { .nm .nm-hint { left: 0 !important; width: calc(393 * var(--m)) !important; text-align: center; background: #fff; padding: calc(4 * var(--m)) 0; top: calc(588 * var(--m)) !important; } }
