@@ -542,3 +542,9 @@ a.nd-bar:hover { opacity: 0.85; }
 }
 @media (max-width: 899px) { .nm.nm--info { height: calc((var(--ph) + var(--shift) + 240) * var(--m)); } }
 @media (max-width: 899px) { .nm .nm-bar.is-on { padding-left: calc((100vw - 393 * var(--m)) / 2 * 0 + 64 * 100vw / 393); } }
+/* Dec 16 (build 53): non-scrolling phone pages — everything above y624 always fits ABOVE the bottom menu,
+   so text is never covered on short screens (Safari with toolbars) */
+@media (max-width: 899px) {
+  .nm:not(.nm--scroll) { --u: calc(100vw / 393); --m: min(calc(100vw / 393), calc((100dvh - 225 * 100vw / 393) / 624)); }
+  .nm:not(.nm--scroll) .nm-page { top: calc(100dvh - 225 * var(--u) - 624 * var(--m)); }
+}
