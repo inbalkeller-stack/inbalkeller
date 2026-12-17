@@ -646,3 +646,9 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm.nm--home2 .nm-vline { width: calc(4 * var(--m)); margin-left: calc(-2 * var(--m)); }
   .nm.nm--home2 .nm-chev polyline { stroke-width: 2.5; stroke-linecap: butt; }
 }
+/* Dec 18 (build 67): home — line and V's both 3.5 thick; the two V's (one upside down) slide down the line like a scroll bar */
+@media (max-width: 899px) {
+  .nm.nm--home2 .nm-vline { width: calc(3.5 * var(--m)); margin-left: calc(-1.75 * var(--m)); }
+  .nm.nm--home2 .nm-chev polyline { stroke-width: 3.5; }
+  .nm.nm--home2 .nm-chev { transform: translateY(calc(var(--sp, 0) * var(--m))); will-change: transform; }
+}

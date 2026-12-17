@@ -232,6 +232,18 @@
     addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick);
     setTimeout(pick, 250);
   }
+  /* home: the two V's slide down the line like a scroll bar — from their Figma spot at the top to the end of the line at the bottom */
+  var chev = nm.querySelectorAll('.nm-chev');
+  if (chev.length) {
+    var pageH = nm.querySelector('.nm-page'), ticking = false;
+    var slide = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight, prog = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      pageH.style.setProperty('--sp', (prog * (1417 - 535.5)).toFixed(2));   /* the v's bottom (535.5) reaches the line's end (1417) */
+    };
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(slide); } }, { passive: true });
+    addEventListener('resize', slide); slide();
+  }
   /* Back button: show the page as new again, not half-animated */
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
