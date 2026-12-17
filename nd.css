@@ -663,3 +663,13 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm.nm--home2 .nm-tile[data-t="3"] { animation-delay: 0.36s; }
   .nm.nm--home2 .nm-tile[data-t="4"] { animation-delay: 0.48s; }
 }
+/* Dec 18 (build 69): NEW back arrow on every phone page (Figma vectors 103:501 + 103:502): a thin "<" with a line, stroke 2.5,
+   drawn at x36–61, y52–72 of the Figma frame; the tap area reaches 10 further on each side */
+@media (max-width: 899px) {
+  .nm .nm-back.nm-back--v { left: calc(20 * var(--m)); top: calc(36 * var(--m)); width: calc(56 * var(--m)); height: calc(52 * var(--m));
+        padding: calc(10 * var(--m)); box-sizing: border-box; font-size: 0; line-height: 0; transform: none; }
+  .nm--scroll .nm-back.nm-back--v, .nm-p .nm-back.nm-back--v { left: calc(20 * 100vw / 393); top: calc(36 * 100vw / 393);
+        width: calc(56 * 100vw / 393); height: calc(52 * 100vw / 393); padding: calc(10 * 100vw / 393); }
+  .nm .nm-back--v svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .nm .nm-back--v polyline, .nm .nm-back--v line { fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: butt; stroke-linejoin: miter; }
+}
