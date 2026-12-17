@@ -620,3 +620,12 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm.nm--home2 .nm-hline { height: 1px; background: #000; z-index: 5; pointer-events: none; }
   .nm.nm--home2 .nm-tile[data-t="2"] { z-index: 2; }
 }
+/* Dec 18 (build 63): project pages — the ← back arrow and the X / ? sit on a white bar that is stuck to the top of the screen
+   the whole time; the page scrolls underneath it */
+@media (max-width: 899px) {
+  .nm .nm-topbar { position: fixed; left: 0; right: 0; top: 0; height: calc(100 * 100vw / 393); background: #fff; z-index: 39; pointer-events: none; }
+  .nm-p.nm-dia .nm-topbar { background: #fefff9; }
+  .nm--scroll .nm-back, .nm-p .nm-back { position: fixed; z-index: 40; }
+  .nm--info .nm-tab, .nm--info.is-closed .nm-tab { position: fixed; z-index: 40; }
+}
+@media (min-width: 900px) { .nm-topbar { display: none; } }
