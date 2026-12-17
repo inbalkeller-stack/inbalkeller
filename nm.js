@@ -152,6 +152,7 @@
     tab.addEventListener('click', function () {
       var open = nm.classList.toggle('is-open'); setTab(open);
       if (open && !reduce) nm.querySelectorAll('.nm-h, .nm-v').forEach(function (el, i) { words(el, 80 + Math.min(i * 120, 600)); });
+      if (open && scrollY > 0) scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });   /* ? anywhere on the page: go up to the description it opens */
     });
   }
   if (up) { var showUp = function () { up.classList.toggle('is-on', scrollY > innerHeight * 0.8); }; addEventListener('scroll', showUp, { passive: true }); showUp(); }
