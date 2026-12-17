@@ -629,3 +629,10 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm--info .nm-tab, .nm--info.is-closed .nm-tab { position: fixed; z-index: 40; }
 }
 @media (min-width: 900px) { .nm-topbar { display: none; } }
+/* Dec 18 (build 64): home — thicker black lines (2px), project names a little bigger (21) and always ON TOP of the lines */
+@media (max-width: 899px) {
+  .nm.nm--home2 .nm-vline { width: calc(2 * var(--m)); margin-left: calc(-0.5 * var(--m)); }
+  .nm.nm--home2 .nm-hline { height: calc(2 * var(--m)); }
+  .nm.nm--home2 .nm-band { z-index: 6; font-size: calc(21 * var(--m)); }
+  .nm.nm--home2 .m.nm-band[style] { width: auto; min-width: calc(var(--w) * var(--m)); padding-right: calc(18 * var(--m)); }
+}
