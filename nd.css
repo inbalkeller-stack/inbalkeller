@@ -641,3 +641,8 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm.nm--home2 .nm-chev { z-index: 5; pointer-events: none; overflow: visible; }
   .nm.nm--home2 .nm-chev polyline { fill: none; stroke: #000; stroke-width: 2.6; stroke-linecap: square; stroke-linejoin: miter; }
 }
+/* Dec 18 (build 66): home — vertical line 4 thick; the two V's exactly as in Figma (^ at 25,286 and v at 25,524, stroke 2.5) */
+@media (max-width: 899px) {
+  .nm.nm--home2 .nm-vline { width: calc(4 * var(--m)); margin-left: calc(-2 * var(--m)); }
+  .nm.nm--home2 .nm-chev polyline { stroke-width: 2.5; stroke-linecap: butt; }
+}
