@@ -652,3 +652,14 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm.nm--home2 .nm-chev polyline { stroke-width: 3.5; }
   .nm.nm--home2 .nm-chev { transform: translateY(calc(var(--sp, 0) * var(--m))); will-change: transform; }
 }
+/* Dec 18 (build 68): home — when the page loads, the project pictures slide in, one from the left, the next from the right */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  @keyframes nmFromL { from { transform: translateX(-105vw); } to { transform: translateX(0); } }
+  @keyframes nmFromR { from { transform: translateX(105vw); }  to { transform: translateX(0); } }
+  .nm.nm--home2 .nm-tile[data-t] { animation: nmFromL 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+  .nm.nm--home2 .nm-tile[data-t="1"], .nm.nm--home2 .nm-tile[data-t="3"] { animation-name: nmFromR; }
+  .nm.nm--home2 .nm-tile[data-t="1"] { animation-delay: 0.12s; }
+  .nm.nm--home2 .nm-tile[data-t="2"] { animation-delay: 0.24s; }
+  .nm.nm--home2 .nm-tile[data-t="3"] { animation-delay: 0.36s; }
+  .nm.nm--home2 .nm-tile[data-t="4"] { animation-delay: 0.48s; }
+}

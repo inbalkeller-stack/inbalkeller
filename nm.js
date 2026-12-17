@@ -32,8 +32,14 @@
       });
     }
     if (!list.length) return;
-    run(); var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 120); });
-    addEventListener('load', run);
+    /* measure only once the tiles have finished sliding in (a moving tile would be measured mid-way) */
+    var settle = function () {
+      var anims = [];
+      list.forEach(function (el) { if (el.getAnimations) anims = anims.concat(el.getAnimations()); });
+      if (anims.length) Promise.all(anims.map(function (a) { return a.finished; })).then(run, run); else run();
+    };
+    settle(); var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(settle, 120); });
+    addEventListener('load', settle);
   }
 
 
