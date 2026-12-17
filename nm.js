@@ -190,13 +190,15 @@
       var order = [a].concat(bars.filter(function (b) { return b !== a; }).sort(function (p, q) { return rank(p) - rank(q); }));
       /* the chosen bar takes the top slot, the others follow; slots = where the bars stand now (75 apart, or Figma's own spacing on home) */
       var slots = bars.map(function (b) { return parseFloat(b.style.getPropertyValue('--y')); }).sort(function (p, q) { return p - q; });
-      var home = nm.classList.contains('nm--home');
+      var home = nm.classList.contains('nm--home'), row = !!nm.querySelector('.nm-menu--row');
       setTimeout(function () {
         order.forEach(function (b, i) {
           if (!b) return;
-          b.classList.add('is-moving');
-          b.style.setProperty('--y', slots[i]);
-          if (!home) b.classList.toggle('nm-line', i < 2);
+          if (!row) {   /* the old stacked menu slid its bars; the row menu only moves the yellow */
+            b.classList.add('is-moving');
+            b.style.setProperty('--y', slots[i]);
+            if (!home) b.classList.toggle('nm-line', i < 2);
+          }
           if (b !== a) { b.classList.remove('is-on'); b.classList.add('is-off'); }
         });
       }, 140);
