@@ -205,6 +205,13 @@
       setTimeout(function () { location.href = a.href; }, 560);
     });
   });
+  /* home: the small ↓ in the bottom-left corner shows the page scrolls; it goes away at the end */
+  var down = nm.querySelector('.nm-down');
+  if (down) {
+    var atEnd = function () { down.classList.toggle('is-end', scrollY + innerHeight >= document.documentElement.scrollHeight - 12); };
+    addEventListener('scroll', atEnd, { passive: true }); addEventListener('resize', atEnd); atEnd();
+    down.addEventListener('click', function () { scrollBy({ top: innerHeight * 0.7, behavior: reduce ? 'auto' : 'smooth' }); });
+  }
   /* Back button: show the page as new again, not half-animated */
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;

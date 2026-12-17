@@ -571,7 +571,7 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm .nm-menu--row .nm-bar.is-off { background: transparent; font-weight: 500; }
   .nm-menu--row .nm-bar { --ty: 4.5; }
   .nm-menu--row .nm-bar.is-on, .nm-menu--row .nm-bar.is-press { --ty: 1.5; }   /* Figma: the word on the yellow sits 3px higher */
-  .nm-menu--row .nm-bar--pg { --bx: 28.5; --bw: 122; --tx: 4.5; }
+  .nm-menu--row .nm-bar--pg { --bx: 0;    --bw: 150.5; --tx: 33; }   /* yellow starts at the screen edge */
   .nm-menu--row .nm-bar--pr { --bx: 169;  --bw: 122; --tx: 4.5; }
   .nm-menu--row .nm-bar--ab { --bx: 292;  --bw: 101; --tx: 13.5; }
   /* pages make room for the lower menu */
@@ -592,3 +592,14 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-band--anon   { font-family: "Anonymous Pro", monospace !important; }
   .nm-band--pacif  { font-family: "Pacifico", cursive !important; padding-bottom: calc(3.85 * var(--m)); box-sizing: border-box; }
 }
+
+/* Dec 18 (build 60): home — a small ↓ (same Rubik Medium arrow as ← and ↑) in the bottom-left corner of the menu strip,
+   gently bobbing, so it's clear the page scrolls; it fades away at the end of the page; tapping it scrolls on */
+@media (max-width: 899px) {
+  .nm .nm-down { position: fixed; left: calc(7 * 100vw / 393); bottom: calc(17 * 100vw / 393); z-index: 21; background: none; border: 0; padding: 0;
+        font-family: "Rubik", sans-serif; font-weight: 500; font-size: calc(22 * 100vw / 393); line-height: 1; color: #000; cursor: pointer;
+        -webkit-tap-highlight-color: transparent; transition: opacity 0.3s ease; animation: nmBob 1.6s ease-in-out infinite; }
+  .nm .nm-down.is-end { opacity: 0; pointer-events: none; }
+  @keyframes nmBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(4 * 100vw / 393)); } }
+}
+@media (min-width: 900px) { .nm-down { display: none; } }
