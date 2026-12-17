@@ -636,3 +636,8 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm.nm--home2 .nm-band { z-index: 6; font-size: calc(21 * var(--m)); }
   .nm.nm--home2 .m.nm-band[style] { width: auto; min-width: calc(var(--w) * var(--m)); padding-right: calc(18 * var(--m)); }
 }
+/* Dec 18 (build 65): home — down arrows (chevrons) on the black line, one in each project, so it's clear the page scrolls */
+@media (max-width: 899px) {
+  .nm.nm--home2 .nm-chev { z-index: 5; pointer-events: none; overflow: visible; }
+  .nm.nm--home2 .nm-chev polyline { fill: none; stroke: #000; stroke-width: 2.6; stroke-linecap: square; stroke-linejoin: miter; }
+}
