@@ -212,6 +212,26 @@
     addEventListener('scroll', atEnd, { passive: true }); addEventListener('resize', atEnd); atEnd();
     down.addEventListener('click', function () { scrollBy({ top: innerHeight * 0.7, behavior: reduce ? 'auto' : 'smooth' }); });
   }
+  /* home: only the name of the project in view shows on the line; the old name slides out left, the new one in */
+  var bandsH = nm.querySelectorAll('.nm-band[data-t]');
+  if (bandsH.length) {
+    var tilesH = Array.prototype.slice.call(nm.querySelectorAll('.nm-tile[data-t]')), cur = null;
+    var pick = function () {
+      var menu = nm.querySelector('.nm-menu'), mh = menu ? menu.offsetHeight : 0;
+      var max = document.documentElement.scrollHeight - innerHeight, prog = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      var y = (innerHeight - mh) * (0.2 + 0.65 * prog), best = null, bestD = 1e9;   /* the reading point moves down as you scroll, so the last project gets its name too */
+      tilesH.forEach(function (t) {
+        var r = t.getBoundingClientRect();
+        var d = (y >= r.top && y < r.bottom) ? -1 : Math.min(Math.abs(r.top - y), Math.abs(r.bottom - y));
+        if (d < bestD) { bestD = d; best = t; }
+      });
+      var k = best ? best.getAttribute('data-t') : '0';
+      if (k === cur) return; cur = k;
+      bandsH.forEach(function (b) { b.classList.toggle('is-in', b.getAttribute('data-t') === k); });
+    };
+    addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick);
+    setTimeout(pick, 250);
+  }
   /* Back button: show the page as new again, not half-animated */
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;

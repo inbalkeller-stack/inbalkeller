@@ -606,5 +606,17 @@ a.nd-bar:hover { opacity: 0.85; }
 /* Dec 18 (build 61): home — a white stroke where one project ends and the next begins (top edge of every black name band),
    so each name clearly belongs to the picture/video under it */
 @media (max-width: 899px) {
-  .nm.nm--home2 .nm-band { box-shadow: 0 -2px 0 0 #fff; }
+  .nm.nm--home2 .nm-band { box-shadow: none; }
+}
+
+/* Dec 18 (build 62): home (Figma 94:422 v3) — projects stacked with no gaps, a thin black line down the left (x34) and across the top
+   says "scroll". Only the name of the project in view shows, on that line; scrolling to the next project slides the old name
+   out to the left and the new one in. No arrow. */
+@media (max-width: 899px) {
+  .nm.nm--home2 .nm-band { justify-content: flex-start; padding: 0 0 0 calc(var(--tx) * var(--m)); box-sizing: border-box;
+        transform: translateX(-101%); transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1); z-index: 4; }
+  .nm.nm--home2 .nm-band.is-in { transform: translateX(0); }
+  .nm.nm--home2 .nm-vline { width: 1px; background: #000; z-index: 5; pointer-events: none; }
+  .nm.nm--home2 .nm-hline { height: 1px; background: #000; z-index: 5; pointer-events: none; }
+  .nm.nm--home2 .nm-tile[data-t="2"] { z-index: 2; }
 }
