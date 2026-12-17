@@ -603,3 +603,8 @@ a.nd-bar:hover { opacity: 0.85; }
   @keyframes nmBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(4 * 100vw / 393)); } }
 }
 @media (min-width: 900px) { .nm-down { display: none; } }
+/* Dec 18 (build 61): home — a white stroke where one project ends and the next begins (top edge of every black name band),
+   so each name clearly belongs to the picture/video under it */
+@media (max-width: 899px) {
+  .nm.nm--home2 .nm-band { box-shadow: 0 -2px 0 0 #fff; }
+}
