@@ -550,3 +550,21 @@ a.nd-bar:hover { opacity: 0.85; }
 }
 @media (max-width: 899px) { .nm .nm-hint { z-index: 4; pointer-events: none; } }
 @media (max-width: 899px) { .nm .nm-hint { left: 0 !important; width: calc(393 * var(--m)) !important; text-align: center; background: #fff; padding: calc(4 * var(--m)) 0; top: calc(588 * var(--m)) !important; } }
+/* Dec 17 (build 55): NEW phone home (Figma "home mobile" 54:710) — the whole 393x852 frame fits the screen,
+   five 130px tiles placed exactly as in Figma, name + subtitle at the top, menu inside the composition */
+@media (max-width: 899px) {
+  .nm.nm--home { --u: calc(100vw / 393); --m: min(calc(100vw / 393), calc(100dvh / 852)); }
+  .nm.nm--home .nm-page { left: round(calc((100vw - 393 * var(--m)) / 2), 1px); top: round(calc(100dvh - 852 * var(--m)), 1px); }
+  .nm.nm--home .m.nm-tile[style] { left: calc(var(--x) * var(--m)); width: calc(var(--w) * var(--m)); top: calc(var(--y) * var(--m)); height: calc(var(--h) * var(--m)); }
+  .nm.nm--home .nm-tile video.nm-in { position: absolute; max-width: none; object-fit: cover;
+        left: calc(var(--ix) * var(--m)); top: calc(var(--iy) * var(--m)); width: calc(var(--iw) * var(--m)); height: calc(var(--ih) * var(--m)); }
+  .nm.nm--home .nm-logo { font-weight: 700; font-size: calc(20 * var(--m)); line-height: calc(25 * var(--m)); white-space: nowrap; }
+  .nm.nm--home .nm-sub { font-weight: 300; font-size: calc(18 * var(--m)); line-height: calc(21 * var(--m)); letter-spacing: 0; white-space: nowrap; }
+  .nm.nm--home .nm-menu { position: absolute; inset: 0; height: auto; top: 0; bottom: auto; z-index: 20; pointer-events: none; }
+  .nm.nm--home .nm-bar { left: calc(33 * var(--m)); width: calc(326 * var(--m)); top: calc(var(--y) * var(--m)); height: calc(50 * var(--m));
+        padding: calc(9.5 * var(--m)) 0 0 calc(var(--tx, 0) * var(--m)); align-items: flex-start; justify-content: flex-start;
+        font-size: calc(18 * var(--m)); line-height: calc(25 * var(--m)); background: transparent; border: 0; }
+  .nm.nm--home .nm-bar.is-on { background: #ffec72; }
+  .nm.nm--home .nm-bar.is-on, .nm.nm--home .nm-bar.is-press { font-weight: 300; justify-content: center; padding-left: 0; }
+  .nm.nm--home .nm-bar.is-off { background: transparent; font-weight: 500; }
+}

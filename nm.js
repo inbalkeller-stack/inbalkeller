@@ -189,13 +189,15 @@
       var to = hrefOf(a);
       var rank = function (b) { var i = ORDER.indexOf(hrefOf(b)); return i < 0 ? 0 : i; };   // a project page counts as Projects
       var order = [a].concat(bars.filter(function (b) { return b !== a; }).sort(function (p, q) { return rank(p) - rank(q); }));
-      var y0 = Math.min.apply(null, bars.map(function (b) { return parseFloat(b.style.getPropertyValue('--y')); }));
+      /* the chosen bar takes the top slot, the others follow; slots = where the bars stand now (75 apart, or Figma's own spacing on home) */
+      var slots = bars.map(function (b) { return parseFloat(b.style.getPropertyValue('--y')); }).sort(function (p, q) { return p - q; });
+      var home = nm.classList.contains('nm--home');
       setTimeout(function () {
         order.forEach(function (b, i) {
           if (!b) return;
           b.classList.add('is-moving');
-          b.style.setProperty('--y', y0 + i * 75);
-          b.classList.toggle('nm-line', i < 2);
+          b.style.setProperty('--y', slots[i]);
+          if (!home) b.classList.toggle('nm-line', i < 2);
           if (b !== a) { b.classList.remove('is-on'); b.classList.add('is-off'); }
         });
       }, 140);
