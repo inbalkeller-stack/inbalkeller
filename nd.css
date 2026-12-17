@@ -562,3 +562,8 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm.nm--home .nm-logo { font-weight: 700; font-size: calc(20 * var(--m)); line-height: calc(25 * var(--m)); white-space: nowrap; }
   .nm.nm--home .nm-sub { font-weight: 300; font-size: calc(18 * var(--m)); line-height: calc(21 * var(--m)); letter-spacing: 0; white-space: nowrap; }
 }
+/* Dec 17 (build 58): phone text appears word by word */
+@media (max-width: 899px) {
+  .nm .nm-w { opacity: 0; transition: opacity 0.35s ease; }
+  .nm .nm-w.is-in { opacity: 1; }
+}

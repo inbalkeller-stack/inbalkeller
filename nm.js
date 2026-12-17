@@ -37,32 +37,31 @@
   }
 
 
-  /* text arrives as scrambled letters first, like on the computer (menu bars excluded) */
-  var GL = 'abcdefghijklmnopqrstuvwxyz^*@%&#$!?<>/=+~';
-  function scramble(el, delay) {
-    /* calm version: the letters change together a few times a second (the same letter always gets the same
-       symbol), and the real text uncovers from left to right */
-    var nodes = [];
-    (function walk(n) { n.childNodes.forEach(function (c) {
-      if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push({ n: c, txt: c.nodeValue }); else if (c.nodeType === 1) walk(c); }); })(el);
-    if (!nodes.length) return;
-    var total = nodes.reduce(function (s, o) { return s + o.txt.length; }, 0), TICK = 95, steps = Math.round(Math.min(1700, 700 + total * 8) / TICK), step = 0, map = {};
-    function remap() { map = {}; }
-    function sym(ch) { var k = ch.toLowerCase(); if (!map[k]) map[k] = GL[(Math.random() * GL.length) | 0]; return map[k]; }
-    function draw() {
-      var shown = Math.floor(step / steps * total), i = 0;
-      nodes.forEach(function (o) { var out = ''; for (var j = 0; j < o.txt.length; j++, i++) { var ch = o.txt[j]; out += (i < shown || /\s/.test(ch)) ? ch : sym(ch); } o.n.nodeValue = out; });
+  /* phone: text appears word by word (no scrambled letters on the phone; menu bars excluded) */
+  function words(el, delay) {
+    var list = el.querySelectorAll('.nm-w');
+    if (!list.length) {
+      var nodes = [];
+      (function walk(n) { n.childNodes.forEach(function (c) {
+        if (c.nodeType === 3 && c.nodeValue.trim()) nodes.push(c); else if (c.nodeType === 1) walk(c); }); })(el);
+      nodes.forEach(function (t) {
+        var f = document.createDocumentFragment();
+        t.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { f.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span'); w.className = 'nm-w'; w.textContent = part; f.appendChild(w);
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+      list = el.querySelectorAll('.nm-w');
     }
-    remap(); draw();
-    setTimeout(function () {
-      var t = setInterval(function () {
-        step++; remap();
-        if (step >= steps) { clearInterval(t); nodes.forEach(function (o) { o.n.nodeValue = o.txt; }); return; }
-        draw();
-      }, TICK);
-    }, delay || 0);
+    var step = Math.min(70, 1800 / Math.max(list.length, 1));
+    Array.prototype.forEach.call(list, function (w, i) {
+      w.classList.remove('is-in');
+      setTimeout(function () { w.classList.add('is-in'); }, (delay || 0) + i * step);
+    });
   }
-  if (!reduce) nm.querySelectorAll('.nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { scramble(el, 100 + Math.min(i * 120, 600)); });
+  if (!reduce) nm.querySelectorAll('.nm-sub, .nm-text, .nm-hint, .nm-h, .nm-v').forEach(function (el, i) { words(el, 100 + Math.min(i * 120, 600)); });
   nm.querySelectorAll('video[data-src]').forEach(function (v) {
     v.src = v.getAttribute('data-src'); v.muted = true;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
@@ -146,7 +145,7 @@
     setTab(nm.classList.contains('is-open'));
     tab.addEventListener('click', function () {
       var open = nm.classList.toggle('is-open'); setTab(open);
-      if (open && !reduce) nm.querySelectorAll('.nm-h, .nm-v').forEach(function (el, i) { scramble(el, 80 + Math.min(i * 120, 600)); });
+      if (open && !reduce) nm.querySelectorAll('.nm-h, .nm-v').forEach(function (el, i) { words(el, 80 + Math.min(i * 120, 600)); });
     });
   }
   if (up) { var showUp = function () { up.classList.toggle('is-on', scrollY > innerHeight * 0.8); }; addEventListener('scroll', showUp, { passive: true }); showUp(); }
