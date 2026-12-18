@@ -244,7 +244,7 @@
 
   /* ---------- project content enters smoothly ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var items = Array.prototype.slice.call(nd.querySelectorAll('.nd-content > .a:not(.nd-scr):not(.f-l20):not(.tlbl), .nd-content > .pg-pile > .pgc'));
+    var items = Array.prototype.slice.call(nd.querySelectorAll('.nd-content > .a:not(.nd-scr):not(.f-l20):not(.tlbl):not(.tile2), .nd-content > .pg-pile > .pgc'));
     items.forEach(function (el) { el.classList.add('nd-in-wait'); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

@@ -705,3 +705,11 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-dia2 .nm-strip__in { position: relative; width: calc(1165 * var(--m)); height: 100%; }
   .nm-dia2 .nm-strip__img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 }
+/* Dec 18 (build 74): desktop home — the projects hug the right edge of the screen at every size (no empty strip there),
+   and slide in smoothly from the right when the site loads */
+@media (min-width: 900px) {
+  .nd-home .nd-content { left: var(--side); }
+  .nd-home .tile2 { animation: ndFromR 1.15s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--d, 0) * 1s); }
+  @keyframes ndFromR { from { translate: 100vw 0; } to { translate: 0 0; } }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .nd-home .tile2 { animation: none; } }
