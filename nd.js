@@ -145,7 +145,9 @@
       list.forEach(function (el) { el.style.left = el.style.top = el.style.width = el.style.height = ''; });
       var m = list.map(function (el) {
         var r = el.getBoundingClientRect(), p = el.offsetParent ? el.offsetParent.getBoundingClientRect() : { left: 0, top: 0 };
-        return [el, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom), p, el.offsetParent];
+        /* ignore the entrance slide (translate) that may still be running, or it gets baked into the position */
+        var tr = (getComputedStyle(el).translate || 'none').split(' '), tx = parseFloat(tr[0]) || 0, ty = parseFloat(tr[1]) || 0;
+        return [el, Math.round(r.left - tx), Math.round(r.top - ty), Math.round(r.right - tx), Math.round(r.bottom - ty), p, el.offsetParent];
       });
       m.forEach(function (o) {
         var el = o[0], p = o[5], cs = o[6] ? getComputedStyle(o[6]) : null;
