@@ -259,4 +259,28 @@
 
   /* strokes: snap every framed tile to whole screen pixels so all four sides are the same 1px line */
   snapStrokes(nm.querySelectorAll('.nm-tile'));
+
+  /* UX|UI (build 73): the sideways strip starts on the phone column; wireframes zoom in/out on a double tap */
+  nm.querySelectorAll('.nm-strip').forEach(function (s) {
+    var place = function () { s.scrollLeft = 340 * (innerWidth / 393); };
+    place(); addEventListener('load', place);
+  });
+  nm.querySelectorAll('.nm-wf').forEach(function (w) {
+    var last = 0, lx = 0, ly = 0;
+    function toggle(cx, cy) {
+      var r = w.getBoundingClientRect(), fx = (cx - r.left + w.scrollLeft) / w.scrollWidth, fy = (cy - r.top + w.scrollTop) / w.scrollHeight;
+      var on = !w.classList.contains('is-zoom');
+      w.classList.toggle('is-zoom', on); nm.classList.toggle('is-wfzoom', on);
+      var img = w.querySelector('img'); img.style.transition = 'none';
+      if (on) { w.scrollLeft = fx * r.width * 3 - (cx - r.left); w.scrollTop = fy * r.height * 3 - (cy - r.top); }
+      else { w.scrollLeft = 0; w.scrollTop = 0; }
+      requestAnimationFrame(function () { img.style.transition = ''; });
+    }
+    w.addEventListener('pointerup', function (e) {
+      var t = Date.now();
+      if (t - last < 320 && Math.abs(e.clientX - lx) < 30 && Math.abs(e.clientY - ly) < 30) { last = 0; e.preventDefault(); toggle(e.clientX, e.clientY); return; }
+      last = t; lx = e.clientX; ly = e.clientY;
+    });
+    w.addEventListener('dblclick', function (e) { e.preventDefault(); });
+  });
 })();

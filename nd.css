@@ -673,3 +673,35 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm .nm-back--v svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .nm .nm-back--v polyline, .nm .nm-back--v line { fill: none; stroke: #000; stroke-width: 2.5; stroke-linecap: butt; stroke-linejoin: miter; }
 }
+/* Dec 18 (build 73): UX|UI phone page = Figma "dia app" 115:411 — light purple page, live text over pictures,
+   a strip that scrolls sideways only, wireframes zoom in on a double tap */
+@media (max-width: 899px) {
+  html:has(.nm-dia2), body:has(.nm-dia2), .nm.nm-dia2 { background: #faf5ff !important; }
+  .nm-dia2 .nm-topbar { background: #faf5ff; }
+  .nm-dia2.nm--info .nm-tab, .nm-dia2.nm--info.is-closed .nm-tab { left: calc(334 * var(--m)); top: calc(42 * var(--m)); background: #faf5ff; font-weight: 400; font-size: calc(26 * var(--m)); }
+  .nm-dia2.nm--info .nm-info::before { background: #faf5ff; }
+  .nm-dia2 .nm-proto { font-family: "Rubik", sans-serif; font-weight: 400; font-size: calc(18.15 * var(--m)); line-height: calc(22 * var(--m)); color: #0a0019; white-space: nowrap; text-decoration: none; }
+  .nm-dia2 .nm-t2 { font-family: "Rubik", sans-serif !important; color: #8365ae; margin: 0; font-size: calc(var(--fs) * var(--m)); line-height: calc(var(--lh) * var(--m)); font-weight: var(--fw); z-index: 2; }
+  .nm-dia2 .nm-t2 b { font-weight: 700; }
+  .nm-dia2 .nm-t2.c { text-align: center; }
+  .nm-dia2 .nm-t2.nw { white-space: nowrap; }
+  .nm-dia2 .nm-t2.dk { color: #341c56; }
+  .nm-dia2 .nm-dot { border-radius: 50%; background: #8365ae; }
+  .nm-dia2 img.m { display: block; }
+  .nm-dia2 .nm-dv { object-fit: fill; clip-path: inset(calc(var(--ct) * var(--m)) calc(var(--cr) * var(--m)) calc(var(--cb) * var(--m)) calc(var(--cl) * var(--m)) round calc(var(--cr2) * var(--m))); }
+  .nm-dia2 .nm-iv { object-fit: cover; border: 1px solid #6b4d97; box-sizing: border-box; background: #faf5ff; }
+  .nm-dia2 .ma { z-index: 1; }
+  /* wireframes: double tap zooms in (3x, around the finger), double tap again zooms out */
+  .nm-dia2 .nm-wf { overflow: hidden; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  .nm-dia2 .nm-wf img { display: block; width: 100%; height: 100%; transition: width 0.35s ease, height 0.35s ease; -webkit-user-drag: none; }
+  .nm-dia2 .nm-wf.is-zoom { overflow: auto; scrollbar-width: none; overscroll-behavior: contain; }
+  .nm-dia2 .nm-wf.is-zoom::-webkit-scrollbar { display: none; }
+  .nm-dia2 .nm-wf.is-zoom img { width: 300%; height: 300%; }
+  .nm-dia2 .nm-wfhint { transition: opacity 0.3s ease; pointer-events: none; }
+  .nm-dia2.is-wfzoom .nm-wfhint { opacity: 0; }
+  /* the "Learning from users" strip: scrolls to the sides only */
+  .nm-dia2 .nm-strip { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+  .nm-dia2 .nm-strip::-webkit-scrollbar { display: none; }
+  .nm-dia2 .nm-strip__in { position: relative; width: calc(1165 * var(--m)); height: 100%; }
+  .nm-dia2 .nm-strip__img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+}
