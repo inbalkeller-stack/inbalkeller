@@ -161,6 +161,29 @@
     addEventListener('load', run);
   }
   if (matchMedia('(min-width: 900px)').matches) snapStrokes(nd.querySelectorAll('.tile2, .sbf'));
+
+  /* build 77 (Inbal): each grey heading bar reaches at least to the end of the text under it */
+  (function fitBars() {
+    var bars = nd.querySelectorAll('.nd-hbar');
+    if (!bars.length) return;
+    function run() {
+      bars.forEach(function (b) {
+        var h = b.nextElementSibling, v = h && h.nextElementSibling;
+        if (!v || !v.classList.contains('nd-scr')) return;
+        if (!b.dataset.w0) b.dataset.w0 = b.style.width;          /* the Figma width stays the minimum */
+        b.style.width = b.dataset.w0;
+        var br = b.getBoundingClientRect(), scale = br.width / (b.offsetWidth || 1) || 1;
+        var rg = document.createRange(); rg.selectNodeContents(v);
+        var right = 0; Array.prototype.forEach.call(rg.getClientRects(), function (r) { if (r.width) right = Math.max(right, r.right); });
+        var need = (right - br.left) / scale;
+        if (need > b.offsetWidth) b.style.width = Math.ceil(need) + 'px';
+      });
+    }
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    addEventListener('load', run); setTimeout(run, 2500);
+    var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 150); });
+  })();
   function enterFromLeft(el, delay) {
     el.style.transition = 'none';
     el.style.clipPath = 'inset(0 100% 0 0)';
