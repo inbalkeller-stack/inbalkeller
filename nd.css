@@ -713,3 +713,8 @@ a.nd-bar:hover { opacity: 0.85; }
   @keyframes ndFromR { from { translate: 100vw 0; } to { translate: 0 0; } }
 }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) { .nd-home .tile2 { animation: none; } }
+/* Dec 18 (build 75): UX|UI strip — the right-hand note fits one screen, and the strip stops just left of the dark play button */
+@media (max-width: 899px) {
+  .nm-dia2 .nm-strip__in { width: calc(1058 * var(--m)); overflow: hidden; }
+  .nm-dia2 .nm-strip__img { width: calc(1165 * var(--m)); }
+}
