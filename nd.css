@@ -718,3 +718,21 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-dia2 .nm-strip__in { width: calc(1058 * var(--m)); overflow: hidden; }
   .nm-dia2 .nm-strip__img { width: calc(1165 * var(--m)); max-width: none; }   /* build 76: a global img max-width squashed it */
 }
+/* Dec 20 (build 78): Branding (Crave) phone page = Figma "crave mobile" 127:502 — cream page, white info area,
+   live texts, moving drawings, the "GET NOW!!!" button blinks to its hover look */
+@media (max-width: 899px) {
+  html:has(.nm-crave2), body:has(.nm-crave2), .nm.nm-crave2 { background: #fdfbec !important; }
+  .nm-crave2 .nm-topbar { background: #fdfbec; transition: background 0.3s ease; }
+  .nm-crave2.is-open .nm-topbar { background: #fff; }
+  .nm-crave2.nm--info .nm-tab, .nm-crave2.nm--info.is-closed .nm-tab { left: calc(334 * var(--m)); top: calc(42 * var(--m)); background: transparent; font-weight: 400; font-size: calc(26 * var(--m)); }
+  .nm-crave2.nm--info .nm-info { isolation: isolate; }
+  .nm-crave2.nm--info .nm-info::before { left: 0; top: 0; width: calc(393 * var(--m)); height: calc(394 * var(--m)); background: #fff; }
+  .nm-crave2 .nm-t2 { font-family: "Rubik", sans-serif !important; color: #000; margin: 0; font-size: calc(var(--fs) * var(--m)); line-height: calc(var(--lh) * var(--m)); font-weight: var(--fw); z-index: 3; }
+  .nm-crave2 .nm-t2.nw { white-space: nowrap; }
+  .nm-crave2 .nm-t2.rt { text-align: right; }
+  .nm-crave2 img.m { display: block; }
+  .nm-crave2 .nm-cv2 { object-fit: cover; max-width: none; }
+  .nm-crave2 .gifx, .nm-crave2 .ma { z-index: 2; }
+  .nm-crave2 .gifx img, .nm-crave2 .ma img { max-width: none; }
+  .nm-crave2 .nm-blink img { transition-duration: 0.35s; }
+}

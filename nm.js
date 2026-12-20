@@ -260,6 +260,11 @@
   /* strokes: snap every framed tile to whole screen pixels so all four sides are the same 1px line */
   snapStrokes(nm.querySelectorAll('.nm-tile'));
 
+  /* Branding (build 78): tap the reel to hear it (Sound credit under it) */
+  nm.querySelectorAll('video.nm-snd').forEach(function (v) {
+    v.addEventListener('click', function () { v.muted = !v.muted; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+  });
+
   /* UX|UI (build 73): the sideways strip starts on the phone column; wireframes zoom in/out on a double tap */
   nm.querySelectorAll('.nm-strip').forEach(function (s) {
     var place = function () { s.scrollLeft = 340 * (innerWidth / 393); };
