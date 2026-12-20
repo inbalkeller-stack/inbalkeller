@@ -730,9 +730,16 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-crave2 .nm-t2 { font-family: "Rubik", sans-serif !important; color: #000; margin: 0; font-size: calc(var(--fs) * var(--m)); line-height: calc(var(--lh) * var(--m)); font-weight: var(--fw); z-index: 3; }
   .nm-crave2 .nm-t2.nw { white-space: nowrap; }
   .nm-crave2 .nm-t2.rt { text-align: right; }
+  body:has(.nm-crave2) { overflow: visible !important; }
+  html:has(.nm-crave2) { overflow-x: clip !important; }
+  .nm-crave2.nm--scroll { overflow: clip; }   /* lets "Typo" stick while the page scrolls */
+  .nm-crave2 .nm-stick { z-index: 3; }
+  .nm-crave2 .nm-stick .nm-t2 { position: sticky; top: calc((112 - var(--shift, 0)) * var(--m)); }
   .nm-crave2 img.m { display: block; }
   .nm-crave2 .nm-cv2 { object-fit: cover; max-width: none; }
   .nm-crave2 .gifx, .nm-crave2 .ma { z-index: 2; }
   .nm-crave2 .gifx img, .nm-crave2 .ma img { max-width: none; }
   .nm-crave2 .nm-blink img { transition-duration: 0.35s; }
 }
+/* Crave (computer): section labels as live text, 18px or larger */
+.nd-lab { margin: 0; font-family: "Rubik", sans-serif; font-weight: 400; font-size: max(18px, calc(18 * var(--k))); line-height: 1.2; white-space: nowrap; color: #000; translate: 0 -0.26em; pointer-events: none; }
