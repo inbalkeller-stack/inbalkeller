@@ -735,7 +735,8 @@ a.nd-bar:hover { opacity: 0.85; }
   .nm-crave2.nm--scroll { overflow: clip; }   /* lets "Typo" stick while the page scrolls */
   .nm-crave2 .nm-stick { z-index: 3; }
   /* Socials inside phone mockups: rounded black frame around each screen picture, camera pill on top */
-  .nm-crave2 .nm-phone { z-index: 5; pointer-events: none; border-radius: calc(30 * var(--m)); box-shadow: 0 0 0 calc(9 * var(--m)) #111, 0 calc(6 * var(--m)) calc(18 * var(--m)) calc(9 * var(--m)) rgba(0,0,0,.18); }
+  .nm-crave2 img.m { max-width: none; }   /* never squash the band pictures */
+  .nm-crave2 .nm-phone { z-index: 5; pointer-events: none; border-radius: calc(20 * var(--m)); box-shadow: 0 0 0 calc(9 * var(--m)) #111, 0 calc(6 * var(--m)) calc(18 * var(--m)) calc(9 * var(--m)) rgba(0,0,0,.18); }
   .nm-crave2 .nm-phone::before { content: ""; position: absolute; left: 50%; top: calc(7 * var(--m)); width: calc(78 * var(--m)); height: calc(20 * var(--m)); translate: -50% 0; border-radius: 999px; background: #000; }
   .nm-crave2 .nm-stick .nm-t2 { position: sticky; top: calc((112 - var(--shift, 0)) * var(--m)); }
   .nm-crave2 img.m { display: block; }
