@@ -747,3 +747,5 @@ a.nd-bar:hover { opacity: 0.85; }
 }
 /* Crave (computer): section labels as live text, 18px or larger */
 .nd-lab { margin: 0; font-family: "Rubik", sans-serif; font-weight: 400; font-size: max(18px, calc(18 * var(--k))); line-height: 1.2; white-space: nowrap; color: #000; translate: 0 -0.26em; pointer-events: none; }
+/* sharp re-export of the Crave cups (covers the same spot in the slices) */
+.nd-hd { max-width: none; pointer-events: none; display: block; }
