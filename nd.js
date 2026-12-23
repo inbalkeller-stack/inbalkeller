@@ -302,7 +302,7 @@
   });
 
   /* ---------- Crave reels: tap to play/pause, sound button, story progress bar ---------- */
-  nd.querySelectorAll('.reel').forEach(function (r) {
+  nd.querySelectorAll('.reel:not(.reel--img)').forEach(function (r) {
     var v = r.querySelector('video'), bar = r.querySelector('.reel__bar i');
     r.querySelector('.reel__play').addEventListener('click', function () {
       if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
